@@ -1,0 +1,125 @@
+/**
+ *
+ * Apply Here your Custom CSS
+ *
+*/
+
+body {
+    font-size: 11px;
+}
+.select2-drop-active{ z-index: 99999999 !important;}
+
+.form-group {
+    margin-bottom: 5px !important;
+}
+.page-body .select2-container .select2-choice {
+    border-color: #ebebeb !important;
+    background: #fff;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding;
+    background-clip: padding-box;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    height: 31px;
+    line-height: 31px;
+    outline: none;
+    padding-left: 8px;
+}
+li .active{
+    border-right: 2px solid #21a9e1 !important;
+    font-weight: bold;
+}
+.form-horizontal .control-label{
+    text-align: left;
+}
+.links-list {
+    white-space: nowrap;
+    padding-top: 0px;
+    padding-bottom: 3px;
+    width: 100%;
+    text-align: right;
+}
+.page-container .sidebar-menu{
+    width:250px;
+}
+.page-container .sidebar-menu .logo-env {
+    width: 100%;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    background: aliceblue;
+}
+.page-container .sidebar-menu #main-menu li ul > li > a{
+    padding-left:20px;
+}
+.row {
+    margin-left: -15px;
+    margin-right: 0px;
+}
+.page-container .main-content {
+    padding-left: 0px;
+    padding-bottom: 0px;
+    padding-top: 10px;
+    padding-right: 0px;
+}
+.breadcrumb {
+    padding: 8px 15px;
+    margin-bottom: 0px;
+    list-style: none;
+    background-color: #f5f5f5;
+    border-radius: 0px;
+}
+
+.dataTables_wrapper {
+    border: 0px solid #ebebeb;
+    /* -webkit-border-radius: 3px; */
+    -webkit-background-clip: padding-box;
+    -moz-border-radius: 0px;
+    -moz-background-clip: padding;
+    border-radius: 0px;
+    background-clip: padding-box;
+}
+table.dataTable tbody th, table.dataTable tbody td {
+    padding: 5px 8px !important;
+}
+.table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+    padding: 3px;
+    line-height: 0.842857143;
+    vertical-align: middle;
+    border-top: 1px solid #ebebeb;
+}
+.nav-tabs.bordered + .tab-content {
+    border: 0px solid #ddd;
+    border-top: 0;
+    /* -webkit-border-radius: 0 0 3px 3px; */
+    -webkit-background-clip: padding-box;
+    -moz-border-radius: 0 0 3px 3px;
+    -moz-background-clip: padding;
+    /* border-radius: 0 0 3px 3px; */
+    background-clip: padding-box;
+    padding-top: 8px;
+    padding-right: 0px;
+    padding-bottom: 0px;
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+.nav{
+    padding-left:inherit;
+}
+.nav-tabs > li > a {
+    margin-right: 2px;
+    line-height: 1.42857143;
+    border: 1px solid transparent;
+    border-radius: 0px 0px 0 0;
+}
+.btn {
+    border-radius: 0px;
+}
