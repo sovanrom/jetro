@@ -1,11 +1,19 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 
-<div class="form-group" style="display:<?php echo isset($rate)? 'none':''; ?>">
-    <label for="description" class="col-sm-2 control-label">Description</label>
+<div class="form-group">
+    <label for="currency" class="col-sm-2 control-label">Currency</label>
     <div class="col-sm-9">
-        <input type="text" name="description" value="<?php echo isset($rate) ? $rate->description : ''; ?>" class="form-control " id="description">
+       <select class="form-control" name="currency_id" id="currency" data-allow-clear="true" >
+       <option value="">Select currency</option>
+           <?php foreach ($currencies as $currency): ?>
+               <option value="<?php echo $currency->id ?>" <?php if(isset($rate)) echo($rate->currency_id==$currency->id)? 'selected':'' ;?>>
+                   <?php echo $currency->currency_name ;?>
+               </option>
+           <?php endforeach ?>
+       </select>
     </div>
 </div>
+
 <div class="form-group">
     <label for="rate" class="col-sm-2 control-label">Rate</label>
     <div class="col-sm-9">

@@ -31,7 +31,6 @@ class Type extends MY_Controller {
 				'name' => $this->input->post('name'),
 				'description' => $this->input->post('description'),
 				'created_at' => $this->timestamp,
-				'created_by' => $this->user,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
 			$message = ($this->type->insert($type)) ? array('status' => 1) : array('status' => 0);
@@ -48,7 +47,6 @@ class Type extends MY_Controller {
 				'name' => $this->input->post('name'),
 				'description' => $this->input->post('description'),
 				'updated_at' => $this->timestamp,
-				'updated_by' => $this->user,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
 			$message = ($this->type->update($id, $type)) ? array('status' => 1) : array('status' => 0);

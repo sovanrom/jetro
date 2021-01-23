@@ -16,6 +16,9 @@ $(function () {
         info:     false,
         bLengthChange: false,
         ordering: false,
+        fnInitComplete: function(){
+           $('.dataTables_filter').append($('#add').clone());
+         },
         ajax: {
             url: base_url + 'admin/actual_stock/all',
             type: 'POST'

@@ -28,7 +28,7 @@ class Rate extends MY_Controller {
 	{
 		if (!empty($this->input->post())) {
 			$rate = array(
-				'description' => $this->input->post('description'),
+				'currency_id' => $this->input->post('currency_id'),
 				'rate' => $this->input->post('rate'),
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
@@ -36,25 +36,27 @@ class Rate extends MY_Controller {
 			echo json_encode($message);
 			return '';
 		}
-		$this->load->view('apps/rate/create');
+		$data['currencies'] = $this->rate->select('currency','currency_name');
+		$this->load->view('apps/rate/create',$data);
 	}
 
 	public function edit($id)
 	{
 		if (!empty($this->input->post())) {
 			$rate = array(
-				'description' => $this->input->post('description'),
+				'currency_id' => $this->input->post('currency_id'),
 				'rate' => $this->input->post('rate'),
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
 			$rate1 = array('status' =>0 );
-			$this->db->where('description', $this->input->post('description'));
-			$this->db->update('rate',$rate1);
+			$this->db->where('currency_id', $this->input->post('currency_id'));
+			$this->db->update('rates',$rate1);
 			$message = ($this->rate->insert($rate)) ? array('status' => 1) : array('status' => 0);
 			echo json_encode($message);
 			return '';
 		}
 		$data['rate'] = $this->rate->get_by_id($id);
+		$data['currencies'] = $this->rate->select('currency','currency_name');
 		$this->load->view('apps/rate/edit', $data);
 	}
 }

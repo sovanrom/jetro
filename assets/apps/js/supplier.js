@@ -27,13 +27,9 @@ $(function () {
             {data: 'id', visible:false},
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
             {data: 'company_name'},
-            {data: 'title'},
-            {data: 'last_name'},
-            {data: 'first_name'},
             {data: 'phone1'},
             {data: 'phone2'},
             {data: 'email'},
-            {data: 'website'},
             {data: 'address'}
         ],
         order: [[ 0, "desc" ]]

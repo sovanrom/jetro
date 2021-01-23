@@ -12,13 +12,9 @@
             <th>#</th>
             <th>Action</th>
             <th>Company Name</th>
-            <th>Title</th>
-            <th>last Name</th>
-            <th>first Name</th>
-            <th>phone1</th>
-            <th>phone2</th>
-            <th>gmail</th>
-            <th>website</th>
+            <th>Phone1</th>
+            <th>Phone2</th>
+            <th>E-mail</th>
             <th>Address</th>
         </tr>
     </thead>

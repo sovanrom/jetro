@@ -27,9 +27,7 @@ $(function () {
             {data: 'id',visible:false},
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
             {data: 'pref'},
-            {data: 'khmer'},
-            {data: 'latin'},
-            {data: 'parent'},
+            {data: 'name'},
             {data: 'description'}
         ],
         order: [[ 0, "desc" ]]

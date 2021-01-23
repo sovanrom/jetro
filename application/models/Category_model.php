@@ -16,15 +16,10 @@ class Category_model extends MY_Model {
 
 		$this->datatables->select('categories.id')
 			->select('categories.pref')
-			->select('categories.khmer')
-			->select('categories.latin')
+			->select('categories.name')
 			->select('categories.description')
-			->select('sub.latin as parent')
 			->from($this->table)
-			->where('categories.status', 1)
-			->join('categories sub', 'sub.id = categories.parent', 'left');
-
-		($user != '') ? $this->datatables->where('created_by', $user) : '' ;
+			->where('categories.status', 1);
 
 		$edit = "<a href='" . base_url('admin/category/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
 		$actions = $edit;

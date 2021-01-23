@@ -26,7 +26,7 @@ $(function () {
         columns: [
             {data: 'id',visible:false},
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
-            {data: 'description'},
+            {data: 'currency_id'},
             {data: 'rate'}
         ],
         order: [[ 0, "desc" ]]

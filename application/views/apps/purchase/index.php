@@ -9,13 +9,13 @@
     #purchase th:nth-child(8){text-align: center;width: 80px;}
 </style>
 
-
-<div style="display: none; ">
+<div style="display: none;">
 <a id="add" href="<?php echo base_url(); ?>admin/purchase/create" rel='add' class="btn btn-info pull-right" style="margin-left: 20px;">
     <i class="entypo-plus-circled"></i>
     New P.R
 </a>
 </div>
+
 
 <div style="padding-top: 10px" >
 <table class="table table-bordered datatable" id="purchase">

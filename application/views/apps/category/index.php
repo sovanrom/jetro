@@ -12,9 +12,7 @@
                 <th>#</th>
                 <th>Action</th>
                 <th>Pref</th>
-                <th>khmer</th>
-                <th>Latin</th>
-                <th>Parent</th>
+                <th>Name</th>
                 <th>Description</th>
             </tr>
         </thead>

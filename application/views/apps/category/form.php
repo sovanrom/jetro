@@ -7,30 +7,9 @@
 </div>
 
 <div class="form-group">
-    <label for="khmer" class="col-sm-2 control-label">Khmer</label>
+    <label for="name" class="col-sm-2 control-label">Name</label>
     <div class="col-sm-9">
-        <input type="text" name="khmer" value="<?php echo isset($category) ? $category->khmer : ''; ?>" class="form-control" id="khmer">
-    </div>
-</div>
-
-<div class="form-group">
-    <label for="latin" class="col-sm-2 control-label">latin</label>
-    <div class="col-sm-9">
-        <input type="text" name="latin" value="<?php echo isset($category) ? $category->latin : ''; ?>" class="form-control" id="latin">
-    </div>
-</div>
-
-<div class="form-group">
-    <label for="parent" class="col-sm-2 control-label">Parent</label>
-    <div class="col-sm-9">
-       <select class="form-control" name="parent" id="parent" data-allow-clear="true" >
-       <option value="">Select Parent</option>
-           <?php foreach ($parents as $parent): ?>
-               <option value="<?php echo $parent->id ?>" <?php if(isset($category)) echo($category->parent==$parent->id)? 'selected':'' ;?>>
-                   <?php echo $parent->latin ;?>
-               </option>
-           <?php endforeach ?>
-       </select>
+        <input type="text" name="name" value="<?php echo isset($category) ? $category->name : ''; ?>" class="form-control" id="name">
     </div>
 </div>
 
