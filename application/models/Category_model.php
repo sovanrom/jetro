@@ -18,6 +18,7 @@ class Category_model extends MY_Model {
 			->select('categories.pref')
 			->select('categories.name')
 			->select('categories.description')
+			
 			->from($this->table)
 			->where('categories.status', 1);
 

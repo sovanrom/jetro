@@ -10,7 +10,11 @@
 <div class="form-group">
     <label for="description" class="col-sm-2 control-label">Description</label>
     <div class="col-sm-9">
-        <textarea name="description" rows="3" class="form-control" id="description"><?php echo isset($type) ? $type->description : ''; ?></textarea>
+        <select name="description" class="form-control" >
+            <option value="0">-----ជ្រើស-----</option>
+            <option value="1" <?php echo isset($type)? ($type->description == '1')? 'selected':'':''?>>ទំហំ</option>
+            <option value="3" <?php echo isset($type)? ($type->description == '3')? 'selected':'':''?>>កម្រាស់</option>
+        </select>
     </div>
 </div>
 

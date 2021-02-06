@@ -10,20 +10,19 @@ class Type_model extends MY_Model {
 		parent::__construct();
 	}
 
-	public function all($user = '',$isEdit)
+	public function all($type='')
 	{
 		$this->load->library('datatables');
 		$this->datatables->select('id')
 			->select('name')
 			->select('description')
 			->from($this->table)
-			->where('status', 1);
-
-		//($user != '') ? $this->datatables->where('created_by', $user) : '' ;
+			->where('status', 1)
+			->where('description', $type);
 
 		$edit = "<a href='" . base_url('admin/type/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
 
-        $actions = ($isEdit==1?$edit:"");
+        $actions = ($edit);
 
 		$this->datatables->add_column(
 			"actions",

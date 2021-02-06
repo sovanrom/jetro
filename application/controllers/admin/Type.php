@@ -20,8 +20,7 @@ class Type extends MY_Controller {
 
 	public function all()
 	{
-        $isEdit = $this->data['Admin']||$this->GP['type-edit'];
-		echo $this->type->all('',$isEdit);
+		echo $this->type->all($this->input->post('type'));
 	}
 
 	public function create()

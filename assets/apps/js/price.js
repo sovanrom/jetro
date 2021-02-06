@@ -26,8 +26,10 @@ $(function () {
         columns: [
             {data: 'id',visible:false},
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
-            {data: 'price'},
-            {data: 'description'}
+            {data: 'code'},
+            {data: 'description'},
+            {data: 'type_id'},
+            {data: 'price'}
         ],
         order: [[ 0, "desc" ]]
     });

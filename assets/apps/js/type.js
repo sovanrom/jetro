@@ -7,6 +7,7 @@ $(function () {
 
     $('li.settings').addClass('opened active').find('ul').addClass('visible').find('li.types').addClass('active');
 
+    var type;
     $table.DataTable({
         LengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
         autoWidth: false,
@@ -21,18 +22,39 @@ $(function () {
          },
         ajax: {
             url: base_url + 'admin/type/all',
-            type: 'POST'
+            type: 'POST',
+            data: function(param){
+                param.type = type;
+            }
         },
         columns: [
             {data: 'id',visible:false},
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
             {data: 'name'},
-            {data: 'description'}
+            {data: 'description', render: function (data, type, row) {
+                    if (data == 1) {
+                       return 'ទំហំ';
+                    }
+                    if (data == 3) {
+                       return 'កម្រាស់';
+                    }
+                }
+            }
         ],
         order: [[ 0, "desc" ]]
     });
-    
 
+    $(window).load(function() {
+        type = $('.tap').data('type');
+        $table.DataTable().ajax.reload();
+    });
+
+    $('.tap').on('click', function(event) {
+        event.preventDefault();
+        type = $(this).data('type');
+        $table.DataTable().ajax.reload();
+    });
+   
     $table.closest('.dataTables_wrapper').find('select').select2({
         minimumResultsForSearch: -1
     });

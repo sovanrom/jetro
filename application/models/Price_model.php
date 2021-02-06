@@ -10,20 +10,22 @@ class Price_model extends MY_Model {
 		parent::__construct();
 	}
 
-	public function all($user = '',$isEdit)
+	public function all()
 	{
 		$this->load->library('datatables');
-		$this->datatables->select('id')
+		$this->datatables->select('prices.id')
 		->select('price')
-		->select('description')
+		->select('products.code as code')
+		->select('products.description as description')
+		->select('types.name as type_id')
 		->from($this->table)
-		->where('status', 1);
-
-		//($user != '') ? $this->datatables->where('created_by', $user) : '' ;
+		->where('prices.status', 1)
+		->join('products', 'products.id = prices.product_code', 'left')
+		->join('types', 'types.id = prices.type_id', 'left');
 
 		$edit = "<a href='" . base_url('admin/price/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
 
-		$actions = ($isEdit==1?$edit:"");
+		$actions = ($edit);
 
 		$this->datatables->add_column(
 			"actions",

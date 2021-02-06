@@ -20,8 +20,7 @@ class Price extends MY_Controller {
 
 	public function all()
 	{
-        $isEdit = $this->data['Admin']||$this->GP['price-edit'];
-		echo $this->price->all($this->user,$isEdit);
+		echo $this->price->all();
 	}
 
 	public function create()
@@ -29,16 +28,19 @@ class Price extends MY_Controller {
 		if (!empty($this->input->post())) {
 			$price = array(
 				'price' => $this->input->post('price'),
-				'description' => $this->input->post('description'),
+				'product_code' => $this->input->post('product_id'),
+				'type_id' => $this->input->post('type_id'),
 				'created_at' => $this->timestamp,
-				'created_by' => $this->user,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
 			$message = ($this->price->insert($price)) ? array('status' => 1) : array('status' => 0);
 			echo json_encode($message);
 			return '';
 		}
-		$this->load->view('apps/price/create');
+		$this->db->where('description', 2);
+		$data['types'] = $this->db->get('types')->result();
+		$data['products'] = $this->db->get('products')->result();
+		$this->load->view('apps/price/create',$data);
 	}
 
 	public function edit($id)
@@ -46,15 +48,18 @@ class Price extends MY_Controller {
 		if (!empty($this->input->post())) {
 			$price = array(
 				'price' => $this->input->post('price'),
-				'description' => $this->input->post('description'),
+				'product_code' => $this->input->post('product_id'),
+				'type_id' => $this->input->post('type_id'),
 				'updated_at' => $this->timestamp,
-				'updated_by' => $this->user,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
 			);
 			$message = ($this->price->update($id, $price)) ? array('status' => 1) : array('status' => 0);
 			echo json_encode($message);
 			return '';
 		}
+		$this->db->where('description', 2);
+		$data['types'] = $this->db->get('types')->result();
+		$data['products'] = $this->db->get('products')->result();
 		$data['price'] = $this->price->get_by_id($id);
 		$this->load->view('apps/price/edit', $data);
 	}

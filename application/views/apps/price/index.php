@@ -11,8 +11,10 @@
             <tr>
                 <th>#</th>
                 <th>Action</th>
+                <th>Product Code</th>
+                <th>Product Description</th>
+                <th>Customer</th>
                 <th>Price</th>
-                <th>Description</th>
             </tr>
         </thead>
         <tbody></tbody>

@@ -17,7 +17,7 @@
             <span>Sale Managing</span>
         </a>
         <ul>
-            <li <?php echo (empty($active)?'':$active=='sale'?' class="active"':'')?>>
+            <li class="sales">
                 <a  href="<?= admin_url('sale'); ?>">
                     <span><i class="entypo-dot"></i>Sales </span>
                 </a>
@@ -25,27 +25,20 @@
         </ul>
     </li>
    
-        <li class="stationarys has-sub root-level">
-            <a href="#">
-                <i class="entypo-newspaper"></i>
-                <span>Statationary</span>
-            </a>
-            <ul>
-                    <li class="purchases">
-                        <a href="<?= admin_url('purchase'); ?>">
-                            <i class="entypo-gauge"></i>
-                            <span>Stock In</span>
-                        </a>
-                    </li>
-
-                    <li class="actual_stocks">
-                        <a href="<?= admin_url('actual_stock'); ?>">
-                            <i class="entypo-gauge"></i>
-                            <span>Actual stock</span>
-                        </a>
-                    </li>
-            </ul>
-        </li>
+    <li class="stationarys has-sub root-level">
+        <a href="#">
+            <i class="entypo-newspaper"></i>
+            <span>Statationary</span>
+        </a>
+        <ul>
+            <li class="stock_in">
+                <a href="<?= admin_url('stock_in'); ?>">
+                    <i class="entypo-gauge"></i>
+                    <span>Actual stock</span>
+                </a>
+            </li>
+        </ul>
+    </li>
     
 
     <li class="settings has-sub root-level">
