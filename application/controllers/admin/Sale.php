@@ -14,6 +14,9 @@ class Sale extends MY_Controller {
 		$data['scripts'] = array('sale','autosearch');
 		$data['active'] = 'sale';
 		$data['title'] = 'Categories';
+		$this->db->where('status', 1);
+		$this->db->select('rate');
+		$data['rate'] = $this->db->get('rates')->row();
 		$data['content'] = 'apps/sale/index';
         $this->page_construct('app', $data);
 	}
@@ -69,6 +72,15 @@ class Sale extends MY_Controller {
 		$this->db->where('description', 3);
 		$data['type1s'] = $this->db->get('types')->result();
 		$this->load->view('apps/sale/edit', $data);
+	}
+
+	public function getProduct()
+	{
+		echo $this->sale->getProduct();
+	}
+	public function productPopup()
+	{
+		$this->load->view('apps/sale/productPopup');
 	}
 	public function select2()
 	{

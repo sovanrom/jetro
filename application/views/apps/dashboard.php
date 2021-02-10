@@ -22,19 +22,19 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="tile-stats tile-white">
-                        <div class="num" data-start="0" data-end="0" data-postfix="" data-duration="1500" data-delay="0"><?php echo $summary->room?></div>
-                        <h5>Available Room</h5>
+                        <div class="num" data-start="0" data-end="0" data-postfix="" data-duration="1500" data-delay="0"><?php echo '1 $ = '.$rate->rate .'  ៛'?></div>
+                        <h5>Rate For Today</h5>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <div class="tile-stats tile-white">
                         <div class="num" data-start="0" data-end="0" data-postfix="" data-duration="500" data-delay="0"><?php echo $summary->tobeleave?></div>
                         <h5>ToBe Leave</h5>
                     </div>
-                </div>
+                </div> -->
             </div>
 
-            <div class="row">
+            <!-- <div class="row">
                 <div class="col-md-6">
                     <div class="tile-stats tile-white">
                         <div class="num" data-start="0" data-end="0" data-postfix="" data-duration="800" data-delay="0"><?php echo $summary->tobecome?></div>
@@ -47,7 +47,7 @@
                         <h5>Staying Room</h5>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

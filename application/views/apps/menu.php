@@ -10,8 +10,7 @@
         </a>
     </li>
     
-    <li class="<?php if($active=='sale'){ echo "opened active ";}?>
-        has-sub root-level">
+    <li class="sale_managements">
         <a href="#">
             <i class="entypo-calendar"></i>
             <span>Sale Managing</span>

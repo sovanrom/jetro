@@ -10,7 +10,7 @@ class Stock_in_model extends MY_Model {
 		parent::__construct();
 	}
 
-	public function all($user = '')
+	public function all()
 	{
 		$this->load->library('datatables');
 

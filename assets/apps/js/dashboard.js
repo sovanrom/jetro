@@ -50,86 +50,86 @@ $(function() {
 		}
 	});
 
-	function createUpdate() {
-	    $.ajax({
-	        url: $('#form_payment_transaction').attr('action'),
-	        type: 'POST',
-	        dataType: 'json',
-	        data: new FormData($('#form_payment_transaction')[0]),
-	        processData: false,
-	        contentType: false,
-	        success: function(response) {
-	            if(response.status == '2'){
-	                $.ajax({
-             	    		url: base_url +'admin/payment_transaction/view_invoice/'+ response.id,
-             	    		type: 'GET',
-             	    		dataType: 'html',
-             	    		success: function(html) {
-             	    			$modal.find('.modal-title').html('Room Payment');
-             	    			$modal.find('.modal-body').html(html);
-             	    			$modal.modal('show');
-             	    		}
-             	    	});
-	            	}
-	                 $table.DataTable().ajax.reload();
-	                 $('#notice_calendar').fullCalendar('refetchEvents');
-	        }
-	    });
-	}
+	// function createUpdate() {
+	//     $.ajax({
+	//         url: $('#form_payment_transaction').attr('action'),
+	//         type: 'POST',
+	//         dataType: 'json',
+	//         data: new FormData($('#form_payment_transaction')[0]),
+	//         processData: false,
+	//         contentType: false,
+	//         success: function(response) {
+	//             if(response.status == '2'){
+	//                 $.ajax({
+ //             	    		url: base_url +'admin/payment_transaction/view_invoice/'+ response.id,
+ //             	    		type: 'GET',
+ //             	    		dataType: 'html',
+ //             	    		success: function(html) {
+ //             	    			$modal.find('.modal-title').html('Room Payment');
+ //             	    			$modal.find('.modal-body').html(html);
+ //             	    			$modal.modal('show');
+ //             	    		}
+ //             	    	});
+	//             	}
+	//                  $table.DataTable().ajax.reload();
+	//                  $('#notice_calendar').fullCalendar('refetchEvents');
+	//         }
+	//     });
+	// }
 	
-	$modal.on('click', '#submit', function(event) {
-	    event.preventDefault();
-	    createUpdate();
-	});
+	// $modal.on('click', '#submit', function(event) {
+	//     event.preventDefault();
+	//     createUpdate();
+	// });
 	
-	$modal.on('show.bs.modal', function() {
+	// $modal.on('show.bs.modal', function() {
 		
-		$(this).find('#btnPrint').on('click', function(event) {
-		    event.preventDefault();
-		    Popup($('#invoice_print').html());
-		});
+	// 	$(this).find('#btnPrint').on('click', function(event) {
+	// 	    event.preventDefault();
+	// 	    Popup($('#invoice_print').html());
+	// 	});
 
-		function Popup(data)
-		{
-		    var divToPrint = $(this).find('#invoice_print');
+	// 	function Popup(data)
+	// 	{
+	// 	    var divToPrint = $(this).find('#invoice_print');
 
-		    var newWin=window.open('','Print-Window');
+	// 	    var newWin=window.open('','Print-Window');
 
-		    newWin.document.open();
-		    newWin.document.write('<html><head><title>Invoice</title><style>@page { size: A5; margin: 0;} h5 {font-size: 12px;} .pull-right { float: right;} </style>');
-		    newWin.document.write('<link rel="stylesheet" href="assets/css/neon-theme.css" type="text/css" />');
-		    newWin.document.write('<link rel="stylesheet" href="assets/js/datatables/responsive/css/datatables.responsive.css" type="text/css" />');
-		    newWin.document.write('<body onload="window.print()">'+data+'</body></html>');
+	// 	    newWin.document.open();
+	// 	    newWin.document.write('<html><head><title>Invoice</title><style>@page { size: A5; margin: 0;} h5 {font-size: 12px;} .pull-right { float: right;} </style>');
+	// 	    newWin.document.write('<link rel="stylesheet" href="assets/css/neon-theme.css" type="text/css" />');
+	// 	    newWin.document.write('<link rel="stylesheet" href="assets/js/datatables/responsive/css/datatables.responsive.css" type="text/css" />');
+	// 	    newWin.document.write('<body onload="window.print()">'+data+'</body></html>');
 
-		    newWin.document.close();
+	// 	    newWin.document.close();
 
-		    setTimeout(function(){newWin.close();},10);
-		    return true;
-		}
+	// 	    setTimeout(function(){newWin.close();},10);
+	// 	    return true;
+	// 	}
 
-	    $(this).find('.datepicker').datetimepicker({
-	        format: 'dd-mm-yyyy',
-	        autoclose: true,
-	        todayBtn: true,
-	        minView: 2,
-	        defaultDate: null,
-	        container: $(this)
-	    });
+	//     $(this).find('.datepicker').datetimepicker({
+	//         format: 'dd-mm-yyyy',
+	//         autoclose: true,
+	//         todayBtn: true,
+	//         minView: 2,
+	//         defaultDate: null,
+	//         container: $(this)
+	//     });
 
-	    $('.modal-footer').hide();
+	//     $('.modal-footer').hide();
 
-	    $modal.on('input','#water_new', function(event) {
-	    	event.preventDefault();
-	    	$modal.find('#water_usage').val($modal.find('#water_new').val() - $modal.find('#water_old').val());
-	    	$modal.find('#water_amount').val($modal.find('#water_usage').val() * $modal.find('#invoice_id').data('water-price') + ' Riels');
-	    	$modal.find('#amount_water').val($modal.find('#water_usage').val() * $modal.find('#invoice_id').data('water-price'));
-	    });
+	//     $modal.on('input','#water_new', function(event) {
+	//     	event.preventDefault();
+	//     	$modal.find('#water_usage').val($modal.find('#water_new').val() - $modal.find('#water_old').val());
+	//     	$modal.find('#water_amount').val($modal.find('#water_usage').val() * $modal.find('#invoice_id').data('water-price') + ' Riels');
+	//     	$modal.find('#amount_water').val($modal.find('#water_usage').val() * $modal.find('#invoice_id').data('water-price'));
+	//     });
 
-	    $modal.on('input','#elect_new', function(event) {
-	    	event.preventDefault();
-	    	$modal.find('#elect_usage').val($modal.find('#elect_new').val() - $modal.find('#elect_old').val());
-	    	$modal.find('#elect_amount').val($modal.find('#elect_usage').val() * $modal.find('#invoice_id').data('elect-price') + ' Riels');
-	    	$modal.find('#amount_elect').val($modal.find('#elect_usage').val() * $modal.find('#invoice_id').data('elect-price'));
-	    });
-	});
+	//     $modal.on('input','#elect_new', function(event) {
+	//     	event.preventDefault();
+	//     	$modal.find('#elect_usage').val($modal.find('#elect_new').val() - $modal.find('#elect_old').val());
+	//     	$modal.find('#elect_amount').val($modal.find('#elect_usage').val() * $modal.find('#invoice_id').data('elect-price') + ' Riels');
+	//     	$modal.find('#amount_elect').val($modal.find('#elect_usage').val() * $modal.find('#invoice_id').data('elect-price'));
+	//     });
+	// });
 });

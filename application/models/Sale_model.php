@@ -41,4 +41,30 @@ class Sale_model extends MY_Model {
 		return $this->datatables->generate();
 	}
 
+	public function getProduct()
+	{
+		$this->load->library('datatables');
+
+		$this->datatables->select('stockes.id')
+			->select('products.code as product_id')
+			->select('products.description as product_description')
+			->select('stockes.price_out')
+			->select('stockes.price_in')
+			->select('stockes.qty')
+			->select('supplier.company_name as company_id')
+			->select('stockes.description')
+			->from('stockes')
+			->where('stockes.status', 1)
+			->join('products', 'products.id = stockes.product_id', 'left')
+			->join('supplier', 'supplier.id = stockes.company_id', 'left');
+
+
+		// $edit = "<a href='" . base_url('admin/stock_in/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
+		// $actions = $edit;
+
+		$this->datatables->unset_column('id');
+		return $this->datatables->generate();
+	}
+
+
 }

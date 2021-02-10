@@ -16,9 +16,9 @@ class Dashboard extends My_Controller {
             redirect('/login');
         }
 		$data['scripts'] = array('dashboard','autosearch');
-
-        $data['summary'] = $this->dashboard->summary();
-
+        $this->db->where('status', 1);
+		$this->db->select('rate');
+		$data['rate'] = $this->db->get('rates')->row();
         $data['active']   = 'dashboard';
         $data['title']   = 'Dashboard';
 		$data['content'] = 'apps/dashboard';
