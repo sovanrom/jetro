@@ -57,8 +57,7 @@
 <div class="container-fluid">
 <div class="row">
     <div class="col-md-12">
-        <div class="modal-header" style="margin-bottom: 20px; padding:5px;">
-            <h5><strong>Sale</strong></h5>
+        <div style="margin-bottom: 20px; padding:5px;">
         </div>
         <div class="col-md-6"> 
             <div class="form-group">
@@ -152,15 +151,16 @@
                               <div class="form-group" style="margin-right:-30px;">
                                   <label class="col-sm-7 control-label">Total ដុល្លារ :</label>
                                   <div class="col-sm-5">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="subtotal" name="subtotal" style="text-align: right"
+                                        <input type="hidden" name="usd" id="subtotal">
+                                      <input type="text" autocomplete="off"  class="form-control_new" id="subtotal_show" style="text-align: right"
                                       value="<?php echo (isset($sale)) ? $sale->subtotal : ''; ?>">
                                  </div>
                               </div>
                               <div class="form-group" style="margin-right:-30px;">
                                   <label class="col-sm-7 control-label">Total រៀល​ :</label>
                                   <div class="col-sm-5">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="vat" name="vat" style="text-align: right"
-                                      value="<?php echo (isset($sale)) ? $sale->vat : ''; ?>">
+                                      <input type="text" autocomplete="off"  class="form-control_new" id="khmer" name="khmer" style="text-align: right"
+                                      value="<?php echo (isset($sale)) ? $sale->khmer : ''; ?>">
                                  </div>
                               </div>
                               <!-- <div class="form-group" style="margin-right:-30px;">
@@ -183,6 +183,13 @@
                 </tbody>
             </thead>
         </table>
+    </div>
+    <div class="row">
+        <div class="form-group pull-right"​ style="padding-right: 30px;">
+                <label for="status">ទូទាត់រួច</label>
+                <input type="checkbox" id="status" name="is_paid" <?php echo isset($sale) ? $sale->is_paid == 1 ? 'checked': '' : ''; ?> class="icheck">
+            </div>
+        </div>
     </div>
     <div class="row">
         <button id="click_submit" class="btn btn-info pull-right" style="margin-right: 15px;"><?php echo isset($sale)? 'Save':'Submit'; ?></button>

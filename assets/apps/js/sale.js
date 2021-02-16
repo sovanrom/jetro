@@ -127,6 +127,11 @@ $(function () {
         });
     });
 
+    $(this).on('click', '#click_submit', function(event) {
+        event.preventDefault();
+        /* Act on the event */
+        createUpdate();
+    });
 
     function createUpdate() {
         $.ajax({
@@ -138,8 +143,7 @@ $(function () {
             contentType: false,
             success: function(response) {
                 if(response.status == '1'){
-                    $modal.modal('hide');
-                    $table.DataTable().ajax.reload();
+                    window.location.replace(base_url+'admin/history');
                 }
             }
         });
@@ -178,6 +182,10 @@ $(function () {
         }
     });
 
+    $(this).find('input.icheck').iCheck({
+            checkboxClass: 'icheckbox_square-blue'
+    });
+
      function subTotal() {
          var subtotal = 0;
           $("#sale_detail > tbody > tr").each(function () {
@@ -185,8 +193,9 @@ $(function () {
              (isNaN($total)==true)? $total = 0 : $total = $total ;
              subtotal += parseFloat($total);
          });
-         $("#sale_detail > tbody > tr").find('#vat').val((subtotal*$('.rate').val()));
-         $("#sale_detail > tbody > tr").find('#subtotal').val(subtotal.toFixed(2)+ ' $');
+         $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()));
+         $("#sale_detail > tbody > tr").find('#subtotal_show').val(subtotal.toFixed(2)+ ' $');
+         $("#sale_detail > tbody > tr").find('#subtotal').val(subtotal);
          // $("#sale_detail > tbody > tr").find('#paid_amount').val((subtotal - $("#sale_detail > tbody > tr").find('#vat').val()).toFixed(2)+ ' $');
      }
 

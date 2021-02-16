@@ -29,15 +29,31 @@ class Sale extends MY_Controller {
 	{
 		if (!empty($this->input->post())) {
 			$sale = array(
-				'code' => $this->input->post('code'),
-				'category_id' => $this->input->post('category'),
-				'type_id' => $this->input->post('type'),
-				'diamension_id' => $this->input->post('type1'),
-				'description' => $this->input->post('description'),
-				'created_at' => $this->timestamp,
-				'status' => ($this->input->post('status') == 'on') ? 1 : 0
+				'name' => $this->input->post('name'),
+				'phone' => $this->input->post('phone'),
+				'rate' => $this->input->post('rate'),
+				'total' => $this->input->post('usd'),
+				'total_khmer' => $this->input->post('khmer'),
+				'date' => $this->timestamp,
+				'is_paid' => ($this->input->post('is_paid') == 'on') ? 1 : 0,
+				'created_at' => $this->timestamp
 			);
-			$message = ($this->sale->insert($sale)) ? array('status' => 1) : array('status' => 0);
+			$this->db->insert('sales', $sale);
+			$sale_id = $this->db->insert_id();
+			$sale_details= array();
+			$cnt=count($this->input->post('item_id'));
+			for ($i=0; $i < $cnt; $i++){
+				if ( $this->input->post('product_id')[$i] !== '') {
+					$sale_detail = array(
+				 		'sale_id' => $sale_id,
+				 		'product_id' => $this->input->post('item_id')[$i],
+				 		'price' => $this->input->post('price')[$i],
+				 		'qty' => $this->input->post('qty')[$i]
+				 	);
+					array_push($sale_details, $sale_detail);
+				}	
+			}
+			$message = ($this->db->insert_batch('sale_details', $sale_details)) ? array('status' => 1) : array('status' => 0);
 			echo json_encode($message);
 			return '';
 		}

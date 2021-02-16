@@ -45,7 +45,11 @@
 
 <!-- JavaScripts initializations and stuff -->
 <script src="<?php echo base_url(); ?>assets/neon/js/neon-custom.js"></script>
-
+<style type="text/css">
+    body{
+        font-family: 'Khmer OS Battambang';
+    }
+</style>
 
 <?php if (isset($scripts)): ?>
     <?php foreach ($scripts as $script): ?>

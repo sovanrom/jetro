@@ -21,6 +21,11 @@
                     <span><i class="entypo-dot"></i>Sales </span>
                 </a>
             </li>
+            <li class="historys">
+                <a  href="<?= admin_url('history'); ?>">
+                    <span><i class="entypo-dot"></i>History</span>
+                </a>
+            </li>
         </ul>
     </li>
    
