@@ -7,13 +7,14 @@ class History extends MY_Controller {
 	{
 		parent::__construct();
 		$this->load->model('History_model', 'history');
+		$this->load->model('sale_model', 'sale');
 	}
 
 	public function index()
 	{
 		$data['scripts'] = array('history','autosearch');
 		$data['active'] = 'history';
-		$data['title'] = 'Categories';
+		$data['title'] = 'History';
 		$this->db->where('status', 1);
 		$this->db->select('rate');
 		$data['rate'] = $this->db->get('rates')->row();
@@ -25,12 +26,13 @@ class History extends MY_Controller {
 		echo $this->history->all();
 	}
 
-	public function create()
+	public function edit($id)
 	{
 		if (!empty($this->input->post())) {
-			$history = array(
+			$sale = array(
 				'name' => $this->input->post('name'),
 				'phone' => $this->input->post('phone'),
+				'address' => $this->input->post('address'),
 				'rate' => $this->input->post('rate'),
 				'total' => $this->input->post('usd'),
 				'total_khmer' => $this->input->post('khmer'),
@@ -38,51 +40,50 @@ class History extends MY_Controller {
 				'is_paid' => ($this->input->post('is_paid') == 'on') ? 1 : 0,
 				'created_at' => $this->timestamp
 			);
-			// $this->db->insert('historys', $history);
-			// $history_id = $this->db->insert_id();
-			$history_detail = array(
-				'history_id' => $history_id,
-				'product_id' => $this->input->post('item_id'),
-				'price' => $this->input->post('price'),
-				'qty' => $this->input->post('qty')
-			);
-			var_dump($history_detail);
-			var_dump($history);
-			// $message = ($this->history->insert($history)) ? array('status' => 1) : array('status' => 0);
-			// echo json_encode($message);
-			// return '';
-		}
-		$data['categories'] = $this->history->select('categories','name');
-		$this->db->where('description', 1);
-		$data['types'] = $this->db->get('types')->result();
-		$this->db->where('description', 3);
-		$data['type1s'] = $this->db->get('types')->result();
-		$this->load->view('apps/history/create',$data);
-	}
+			$message = [];
 
-	public function edit($id)
-	{
-		if (!empty($this->input->post())) {
-			$history = array(
-				'code' => $this->input->post('code'),
-				'category_id' => $this->input->post('category'),
-				'type_id' => $this->input->post('type'),
-				'diamension_id' => $this->input->post('type1'),
-				'description' => $this->input->post('description'),
-				'updated_at' => $this->timestamp,
-				'status' => ($this->input->post('status') == 'on') ? 1 : 0
-			);
-			$message = ($this->history->update($id, $history)) ? array('status' => 1) : array('status' => 0);
+			$this->db->trans_begin();
+
+			$this->sale->update($id, $sale);
+
+			$this->db->update('sale_details', ['status' => 0], ['sale_id' => $id]);
+
+			foreach ($this->input->post('item_id[]') as $key => $item_id) {
+
+				$sale_detail = [
+						'sale_id' => $id,
+				 		'product_id' => $this->input->post('item_id')[$key],
+				 		'price' => $this->input->post('price')[$key],
+				 		'qty' => $this->input->post('qty')[$key]
+				];
+
+				$this->db->replace('sale_details', $sale_detail);
+
+			}
+
+			if ($this->db->trans_status() === FALSE) {
+				$this->db->trans_rollback();
+				$message = ['status' => 0, 'id' => 0];
+			} else {
+				$this->db->trans_commit();
+				$message = ['status' => 1, 'id' => 0];
+			}
+
 			echo json_encode($message);
 			return '';
 		}
-		$data['history'] = $this->history->get_by_id($id);
-		$data['categories'] = $this->history->select('categories','name');
+		$data['sales'] = $this->sale->get_by_id($id);
+		$data['sale_details'] = $this->sale->getDetails($id);
+		$data['categories'] = $this->sale->select('categories','name');
 		$this->db->where('description', 1);
 		$data['types'] = $this->db->get('types')->result();
 		$this->db->where('description', 3);
 		$data['type1s'] = $this->db->get('types')->result();
-		$this->load->view('apps/history/edit', $data);
+		$this->db->where('status', 1);
+		$this->db->select('rate');
+		$data['rate'] = $this->db->get('rates')->row();
+		$data['items'] = $this->db->get('products')->result();
+		$this->load->view('apps/sale/index',$data);
 	}
 
 	public function getProduct()

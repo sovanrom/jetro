@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
 <div style="display: none;">
-<a id="edit" href="<?php echo base_url(); ?>admin/history/create" rel='view' class="btn btn-info pull-right" style="margin-left: 20px;">
+<a id="edit" href="<?php echo base_url(); ?>admin/history/edit/" rel='edit' class="btn btn-info pull-right" style="margin-left: 20px;">
     <i class="entypo-pencil"></i> Edit
 </a>
 <a id="print" href="<?php echo base_url(); ?>admin/history/print/" rel='print' class="btn btn-primary pull-right" style="margin-left: 20px;">
@@ -16,9 +16,10 @@
                 <th>លេខវិក័យប័ត្រ</th>
                 <th>ឈ្នោះអតិថិជន</th>
                 <th>លេខទូរស័ព្ទ</th>
-                <th>តម្លៃសរុប</th>
-                <th>អត្រាលុយ</th>
-                <th>សរុបលុយរៀល</th>
+                <th>អាសយដ្ឋាន</th>
+                <th>តម្លៃសរុប $</th>
+                <th>តម្លៃសរុប​ ៛</th>
+                <th>កាលបរិច្ឆេទ</th>
                 <th>ការទូទាត់</th>
             </tr>
         </thead>

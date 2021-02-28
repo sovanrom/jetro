@@ -66,5 +66,14 @@ class Sale_model extends MY_Model {
 		return $this->datatables->generate();
 	}
 
+	public function getDetails($id='')
+	{
+		$this->db->select('*');
+		$this->db->from('sale_details');
+		$this->db->where('sale_id', $id);
+		$this->db->where('status', 1);
+		return $this->db->get()->result();	
+	}
+
 
 }

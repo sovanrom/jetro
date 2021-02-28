@@ -53,7 +53,7 @@
         border-top: 1px solid #ebebeb;
     } 
 </style>
-<form role="form" class="form-horizontal " id="form_sale" action="<?php echo base_url(); ?>admin/sale/create" method="post">
+<form role="form" class="form-horizontal " id="form_sale" action="<?php echo isset($sales)?  base_url().'admin/history/edit/'.$sales->id : base_url().'admin/sale/create' ; ?> " method="post">
 <div class="container-fluid">
 <div class="row">
     <div class="col-md-12">
@@ -63,7 +63,7 @@
             <div class="form-group">
                 <label for="name" class="col-md-3 control-label">ឈ្មោះអិតិថិជន</label>
                 <div class="col-md-9">
-                    <input type="text" autocomplete="off" name="name"  value="<?php echo isset($sale) ? $sale->name : ''; ?>" class="form-control_new" id="name">
+                    <input type="text" autocomplete="off" name="name"  value="<?php echo isset($sales) ? $sales->name : ''; ?>" class="form-control_new" id="name">
                 </div>
             </div>
         </div>
@@ -71,11 +71,25 @@
             <div class="form-group">
                 <label for="phone" class="col-md-3 control-label">លេខទូរស័ព្ទ</label>
                 <div class="col-md-9">
-                    <input type="text" autocomplete="off" name="phone" value="<?php echo isset($sale) ? $sale->phone : ''; ?>" class="form-control_new" id="phone">
+                    <input type="text" autocomplete="off" name="phone" value="<?php echo isset($sales) ? $sales->phone : ''; ?>" class="form-control_new" id="phone">
                 </div>
             </div>
         </div>
     </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-sm-6">
+            <div class="form-group">
+                <label for="address" class="col-md-3 control-label">អាសយដ្ឋាន</label>
+                <div class="col-md-9"> 
+                    <textarea name="address" class="form-control_new"><?php echo isset($sales)? $sales->address : '' ; ?></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
     <input type="hidden" class="rate" name="rate" value="<?php echo $rate->rate;?>">
     <div class="col-md-12" style="margin-top: 30px;">
         <table class="table table-bordered" id="sale_detail">
@@ -88,35 +102,36 @@
                 </tr>
                 <tbody>
                     <?php if (isset($sales)): ?>
-                        <?php foreach ($sales as $sale): ?>
+                        <?php foreach ($sale_details as $sale): ?>
                             <tr class="item-row">
                                 <td class="item-name">
                                     <div class="delete-wrape">
                                         <a class="delete btn btn-danger" href="javascript:;" title="Remove row" style="margin-top:10px;">X</a>
                                         <input type="hidden" value="<?php echo $sale->id; ?>" name="id[]">
                                         <div class="col-sm-11">
-                                            <input type="hidden" name="item_id[]" value="<?php echo $sale->item_id ?>"  class="item_id">
+                                            <input type="hidden" name="item_id[]" value="<?php echo $sale->product_id ?>"  class="item_id">
                                             <?php foreach ($items as $item) :?>
-                                                <?php if  ($item->id == $sale->item_id):?>
-                                                <input type="text" autocomplete="off" class="form-control_new item" readonly value="<?php echo $item->latin;?>"  >
+                                                <?php if  ($item->id == $sale->product_id):?>
+                                                <input type="text" autocomplete="off" class="form-control_new item" readonly value="<?php echo $item->description;?>"  >
                                                 <?php endif ?>
                                             <?php endforeach ?>
                                         </div>
                                             <i class="fa fa-bars moreItem fa-1x" style="color:#0099ff; margin-top: 5px;"></i>
                                     </div>
                                 </td>
+
                                 <td>
                                     <input type="text" autocomplete="off" name="price[]"  class="form-control_new price" readonly style="text-align: center"
-                                               value="<?php echo number_format($sale->price,2) ?>" >
+                                               value="<?php echo $sale->price ?>" >
                                 </td>
                                 <td>
-                                    <input type="number" name="qty[]"  min="1" class="qty form-control_new" style="text-align: center" value="<?php echo $sale->quantity; ?>" >
+                                    <input type="number" name="qty[]"  min="1" class="qty form-control_new" style="text-align: center" value="<?php echo $sale->qty; ?>" >
                                 </td>
                                 <td>
-                                    <input type="text" autocomplete="off"  class="form-control_new total" name="total[]" value="<?php echo number_format($sale->total,2); ?>" style="text-align: right" readonly >
+                                    <input type="text" autocomplete="off"  class="form-control_new total" name="total[]" value="<?php echo $sale->qty * $sale->price; ?>" style="text-align: right" readonly >
                                 </td>
                                 </tr>
-                            <input type="hidden" name="created_at" value="<?php echo  $sale->created_at; ?>">
+                            <!-- <input type="hidden" name="created_at" value="<?php echo  $sale->created_at; ?>"> -->
                         <?php endforeach ?>
                     <?php else: ?>
                         <tr class="item-row">
@@ -151,16 +166,18 @@
                               <div class="form-group" style="margin-right:-30px;">
                                   <label class="col-sm-7 control-label">Total ដុល្លារ :</label>
                                   <div class="col-sm-5">
-                                        <input type="hidden" name="usd" id="subtotal">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="subtotal_show" style="text-align: right"
-                                      value="<?php echo (isset($sale)) ? $sale->subtotal : ''; ?>">
+                                        <input type="hidden" name="usd" id="total"  value="<?php echo (isset($sales)) ? $sales->total
+                                         : ''; ?>">
+                                        <input type="text" autocomplete="off"  class="form-control_new" id="subtotal_show" style="text-align: right"
+                                        value="<?php echo (isset($sales)) ? number_format($sales->total,2).' $' : ''; ?>">
                                  </div>
                               </div>
                               <div class="form-group" style="margin-right:-30px;">
                                   <label class="col-sm-7 control-label">Total រៀល​ :</label>
                                   <div class="col-sm-5">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="khmer" name="khmer" style="text-align: right"
-                                      value="<?php echo (isset($sale)) ? $sale->khmer : ''; ?>">
+                                        <input type="hidden" name="khmer" id="khmer" value="<?php echo (isset($sales)) ? $sales->total_khmer : ''; ?>" >
+                                      <input type="text" autocomplete="off"  class="form-control_new" id="khmer_show" style="text-align: right"
+                                      value="<?php echo (isset($sales)) ? number_format($sales->total_khmer).' ៛' : ''; ?>">
                                  </div>
                               </div>
                               <!-- <div class="form-group" style="margin-right:-30px;">
@@ -184,16 +201,241 @@
             </thead>
         </table>
     </div>
+</div>
     <div class="row">
         <div class="form-group pull-right"​ style="padding-right: 30px;">
                 <label for="status">ទូទាត់រួច</label>
-                <input type="checkbox" id="status" name="is_paid" <?php echo isset($sale) ? $sale->is_paid == 1 ? 'checked': '' : ''; ?> class="icheck">
-            </div>
+                <input type="checkbox" id="status" name="is_paid" <?php echo isset($sales) ? $sales->is_paid == 1 ? 'checked': '' : ''; ?> class="icheck">
         </div>
     </div>
     <div class="row">
-        <button id="click_submit" class="btn btn-info pull-right" style="margin-right: 15px;"><?php echo isset($sale)? 'Save':'Submit'; ?></button>
+        <button id="click_submit" class="btn btn-info pull-right" style="margin-right: 15px;"><?php echo isset($sales)? 'Update':'Save'; ?></button>
     </div>
 </div>
 </div>
 </form>
+
+
+<script type="text/javascript">
+    $(function () {
+        
+        var $table = $('#sale');
+        var $modal = $('#my_modal');
+        var $row ;
+
+        $('.quick-search').show();
+
+        $('li.sale_managements').addClass('opened active').find('ul').addClass('visible').find('li.sales').addClass('active');
+
+        $table.DataTable({
+            LengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+            autoWidth: false,
+            responsive: false,
+            processing: true,
+            serverSide: true,
+            info:     false,
+            bLengthChange: false,
+            ordering: false,
+            fnInitComplete: function(){
+               $('.dataTables_filter').append($('#add').clone());
+             },
+            ajax: {
+                url: base_url + 'admin/sale/all',
+                type: 'POST'
+            },
+            columns: [
+                {data: 'id',visible:false},
+                {data: 'actions',  width: '1%', orderable: false, searchable: false},
+                {data: 'code'},
+                {data: 'category_id'},
+                {data: 'type_id'},
+                {data: 'diamension_id'},
+                {data: 'description'}   
+            ],
+            order: [[ 0, "desc" ]]
+        });
+
+
+        $table.closest('.dataTables_wrapper').find('select').select2({
+            minimumResultsForSearch: -1
+        });
+
+        $modal.on('show.bs.modal', function() {
+            $(this).find('input.icheck').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+            });
+             $(this).find('#item').on('click', '.get', function(event) {
+                event.preventDefault();
+                $row.closest('tr').find('.item_id').val($(this).closest('tr').find('.item').data('id'));
+                $row.closest('tr').find('.item').val($(this).closest('tr').find('.item').data('text'));
+                $row.closest('tr').find('.price_show').val($(this).closest('tr').find('.item').data('price'));
+                $row.closest('tr').find('.price').val($(this).closest('tr').find('.item').data('price'));
+                $row.closest('tr').find('.item_id').trigger('input');
+                $modal.modal('toggle');
+            });
+        });
+
+        $('#form_sale').on('click', '.moreItem', function(event) {
+            event.preventDefault();
+            $row = $(this);
+            $.ajax({
+                url: base_url+'admin/sale/productPopup',
+                type: 'GET',
+                dataType: 'html',
+                success: function(html) {
+                    $modal.find('.modal-title').html('ជ្រើសទំនិញ');
+                    $modal.find('.modal-body').html(html);
+                    $modal.find('.modal-footer').hide();
+                    $modal.modal('show');
+                }
+            });
+        });
+
+        $modal.on('show.bs.modal', function() {
+            $(this).find('#item').DataTable({
+                LengthMenu: [[10, 25, 50, -1], [10, 25, 50, "All"]],
+                autoWidth: false,
+                responsive: false,
+                processing: true,
+                serverSide: true,
+                info:     false,
+                bLengthChange: false,
+                ordering: false,
+                ajax: {
+                    url: base_url + 'admin/sale/getProduct',
+                    type: 'POST'
+                },
+                columns: [
+                   {data: 'product_id'},
+                   {data: 'product_description',
+                    fnCreatedCell: function(nTd, sData, oData, iRow, iCol){
+                        $(nTd).html('<input type="hidden" class="item" data-id='+oData.id+' data-price='+oData.price_out+' data-text='+oData.product_description+'    />'+oData.product_description);
+                    }
+                   },
+                   {data: 'price_in',render: function (data, type, row) {
+                       return "<center>"+data+" $</center>";
+                   }},
+                   {data: 'price_out',render: function (data, type, row) {
+                       return "<center>"+data+" $</center>";
+                   }},
+                   {data: 'qty'},
+                   {data: 'company_id'},   
+                   {data: 'id', width:'1%', searchable: false,
+                        fnCreatedCell: function(nTd, sData, oData, iRow, iCol){
+                            $(nTd).html('<button class="btn btn-info get">Get</button>');
+                        }
+                    }
+                ],
+                order: [[ 0, "desc" ]]
+            });
+        });
+
+
+        $table.on('click', '.edit', function(e) {
+            e.preventDefault();
+            $.ajax({
+                url: $(this).attr('href'),
+                type: 'GET',
+                dataType: 'html',
+                success: function(html) {
+                    $modal.find('.modal-title').html('Update');
+                    $modal.find('.modal-body').html(html);
+                    $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Update');
+                    $modal.modal('show');
+                }
+            });
+        });
+
+        $(this).on('click', '#click_submit', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+            createUpdate();
+        });
+
+        function createUpdate() {
+            $.ajax({
+                url: $('#form_sale').attr('action'),
+                type: 'POST',
+                dataType: 'json',
+                data: new FormData($('#form_sale')[0]),
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if(response.status == '1'){
+                        if (response.id != '0') {
+                            $.ajax({
+                                url: base_url+'admin/history/print/'+response.id,
+                                type: 'GET',    
+                                dataType: 'html',
+                                success: function(html) {
+                                    // window.location.replace(base_url+'admin/history');
+                                    $modal.find('.modal-title').html('Print Invoice'+'<a id="btnPrint"'+
+                                        'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
+                                        'Print Invoice<i class="entypo-print"></i></a>');
+                                    $modal.find('.modal-body').html('</center><div id="invoice_print">'+html+'</div>');
+                                    $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
+                                    $modal.modal('show');
+                                }
+                            });
+                        }
+                        if (response.id == '0') {
+                            window.location.replace(base_url+'admin/history');
+                        }
+                    }
+                }
+            });
+        }
+
+        ($('#sale_detail').find('.delete').length < 2) ? $('.delete').hide() : '';
+
+        $('#sale_detail').find('#addrow').on('click', function(event) {
+            event.preventDefault();
+            var cloned = $('#sale_detail').find('tbody tr:first').clone();
+            cloned.find('select').val('').trigger('change');
+            cloned.find('input').val('');
+            cloned.find('textarea').val('');
+            $(".item-row:last").after(cloned);
+            ($(".delete").length > 0) ? $(".delete").show() : '';
+        });
+
+        $('#sale_detail').on('click', '.delete', function(event) {
+            event.preventDefault();
+            $(this).parents('.item-row').remove();
+            ($(".delete").length < 2) ? $(".delete").hide() : '';
+        });
+        $('#sale_detail').on('input', '.qty', function(event) {
+            event.preventDefault();
+           $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.price').val()));
+           $(this).closest('tr').find('.total').val($(this).val() * $(this).closest('tr').find('.price').val());
+           subTotal();
+        });
+         $('#sale_detail').on('input', '.price_show', function(event) {
+            event.preventDefault();
+            $(this).closest('tr').find('.price').val($(this).val().split('.'));
+            if ($(this).closest('tr').find('.qty').val()) {
+                $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.qty').val()));
+                $(this).closest('tr').find('.total').val($(this).val() * $(this).closest('tr').find('.qty').val());
+                subTotal();
+            }
+        });
+
+        $(this).find('input.icheck').iCheck({
+                checkboxClass: 'icheckbox_square-blue'
+        });
+
+         function subTotal() {
+             var subtotal = 0;
+              $("#sale_detail > tbody > tr").each(function () {
+                 var $total = $(this).find('.total').val();
+                 (isNaN($total)==true)? $total = 0 : $total = $total ;
+                 subtotal += parseFloat($total);
+             });
+             $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()));
+             $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()) + ' ៛');
+             $("#sale_detail > tbody > tr").find('#subtotal_show').val(subtotal.toFixed(2)+ ' $');
+             $("#sale_detail > tbody > tr").find('#total').val(subtotal);
+             // $("#sale_detail > tbody > tr").find('#paid_amount').val((subtotal - $("#sale_detail > tbody > tr").find('#vat').val()).toFixed(2)+ ' $');
+         }
+
+    });
+</script>

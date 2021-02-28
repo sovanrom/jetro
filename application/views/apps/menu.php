@@ -26,6 +26,11 @@
                     <span><i class="entypo-dot"></i>History</span>
                 </a>
             </li>
+            <li class="payments">
+                <a  href="<?= admin_url('payment'); ?>">
+                    <span><i class="entypo-dot"></i>Payment</span>
+                </a>
+            </li>
         </ul>
     </li>
    

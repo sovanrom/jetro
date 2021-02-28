@@ -17,6 +17,7 @@ class History_model extends MY_Model {
 		$this->datatables->select('id')
 			->select('name')
 			->select('phone')
+			->select('address')
 			->select('date')
 			->select('total')
 			->select('rate')

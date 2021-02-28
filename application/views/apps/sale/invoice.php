@@ -1,58 +1,65 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
-<!-- <center><a id="btnPrint" class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
-	                                   'Print Invoice<i class="entypo-print"></i></a></center> -->
+<!-- <?php var_dump($sale_details) ?> -->
 <div class="invoice_print" style="height: 210mm; width: 148mm;">
-	<?php $i=1; ?>
+	<?php $i=0; ?>
 	<center><b style="font-size: 20px;">ចែត្រូ</b></center>
 	<div style="padding-top: 50px;"></div>
 	<table id="table1" style="border-collapse: collapse; width: 100%">
+		<!-- <tr>
+			<td width="65%" ><b>Buyer : </b><?php echo $sales->name ?></td>
+		</tr>
 		<tr>
-			<td width="65%" rowspan="4"><b>Buyer : </b><?php echo $sales->name ?></td>
-			
+			<td><b>Address : </b><?php echo $sales->address  ?></td>
 		</tr>
 		<tr class="start">
 			<td colspan="5"><b>Nº:</b> <?php echo $sales->phone; ?></td> 
 		</tr>
 		<tr>
-			
 			<td colspan="5"><b>Date :</b> <?php echo $sales->date; ?></td>
-			
 		</tr>
-
+ -->
 		<table id="table2" style="border-collapse: collapse; width: 100%">
 			<tr class="main">
 				<td width="10px" class="border2">Nº</td>
 				<td width="210px">ទំនិញ</td>
-				<td width="210px">ទំនិញ</td>
+				<!-- <td width="210px">ទំនិញ</td> -->
 				<td width="40px">ចំនួន</td>
 				<td width="40px">តម្លៃឯកតា</td>
 				<td width="70px">សរុប</td>
 
 			</tr>
 			<?php foreach ($sale_details as $sale_detail) : ?>
+				<?php $i++; ?>
 				<tr class="end" >
 					<td width="10px" class="border2"><?php echo $i; ?></td>
-					<td width="50px"><?php echo $sale_detail->code; ?></td>
-					<td width="210px"><?php echo $sale_detail->description; ?></td>
+					<!-- <td width="50px"><?php echo $sale_detail->code; ?></td> -->
+					<td width="210px" style="text-align: left;"><?php echo $sale_detail->description; ?></td>
 					<td width="40px"><?php echo $sale_detail->qty ?></td>
 					<td width="40px"><?php echo number_format($sale_detail->price).'$'; ?></td>
 					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty).'$'; ?></td>
-
 				</tr>
 			<?php endforeach ?>
+			<tr class="body">
+				<td class="border2"></td>
+				<td></td>
+				<!-- <td></td> -->
+				<td></td>
+				<td></td>
+				<td></td>
+			</tr>
 			<tr >
-				<td colspan="5" class="right">Total :</td>
+				<td colspan="4" class="right">Total :</td>
 				<td width="70px" class="border"> <?php echo number_format($sales->total).'$'; ?></td>
 
 			</tr>
 			<tr >
-				<td colspan="5" class="right">Deposit :</td>
-				<td width="70px" class="border"><?php echo number_format($sales->total_khmer).'$'; ?></td>
+				<td colspan="4" class="right">Deposit :</td>
+				<td width="70px" class="border"><?php echo number_format($sales->total_khmer).'៛'; ?></td>
 
 			</tr>
 			<tr >
-				<td colspan="5" class="right">Unpaid Amount :</td>
-				<td width="70px" class="border"><?php echo number_format($sales->rate).'$'; ?></td>
+				<td colspan="4" class="right">Rate :</td>
+				<td width="70px" class="border"><?php echo number_format($sales->rate).'៛'; ?></td>
 
 			</tr>
 		</table>
@@ -100,6 +107,10 @@
 	.end{
 		vertical-align: top;
 		/*height: 400px;*/
+		/*border-bottom: 2px solid black;*/
+	}
+	.body{
+		height: 400px;
 		border-bottom: 2px solid black;
 	}
 	.border{
