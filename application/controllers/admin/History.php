@@ -21,6 +21,7 @@ class History extends MY_Controller {
 		$data['content'] = 'apps/history/index';
         $this->page_construct('app', $data);
 	}
+
 	public function all()
 	{
 		echo $this->history->all();
@@ -31,6 +32,7 @@ class History extends MY_Controller {
 		if (!empty($this->input->post())) {
 			$sale = array(
 				'name' => $this->input->post('name'),
+				'invoice_id' => $this->input->post('invoice_id'),
 				'phone' => $this->input->post('phone'),
 				'address' => $this->input->post('address'),
 				'rate' => $this->input->post('rate'),
@@ -107,6 +109,7 @@ class History extends MY_Controller {
 		$this->db->from('sale_details');
 		$this->db->join('products', 'products.id = sale_details.product_id');
 		$data['sale_details'] = $this->db->get()->result();
+		$data['rate'] = $this->db->get('rates')->row();
 		$this->load->view('apps/sale/invoice', $data);
 	}
 	public function select2()

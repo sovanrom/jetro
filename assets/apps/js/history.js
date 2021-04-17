@@ -90,16 +90,30 @@ $(function () {
                     dataType: 'html',
                     success: function(html) {
                         invoice = invoice.concat(html);
-                        $modal.find('.modal-title').html('Print Invoice'+'<a id="btnPrint"'+
-                            'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
-                            'Print Invoice<i class="entypo-print"></i></a>');
-                        $modal.find('.modal-body').html('</center><div id="invoice_print">'+invoice+'</div>');
-                        $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
-                        $modal.modal('show');
+                        $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
+                        // PrintElem(invoice);
                     }
                 });
         });
     });
+
+   function PrintElem(elem)
+    {
+        var mywindow = window.open('', 'PRINT');
+
+        mywindow.document.write('<html><head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/paper-css/0.3.0/paper.css">');
+        mywindow.document.write('</head><body>');
+        mywindow.document.write('<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+elem);
+        mywindow.document.write('</body></html>');
+
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+        mywindow.print();
+        // mywindow.close();
+
+        return true;
+    }
 
     $('.dataTables_filter').on('click',"a[rel='edit']", function(event) {
         event.preventDefault();

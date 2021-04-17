@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/neon/css/neon-forms.css">
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/neon/css/custom.css">
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/neon/css/skins/white.css">
-
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/paper-css/0.3.0/paper.css"> -->
     <script src="<?php echo base_url(); ?>assets/neon/js/jquery-1.11.3.min.js"></script>
 
    

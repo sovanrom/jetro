@@ -72,6 +72,7 @@
                 <label for="phone" class="col-md-3 control-label">លេខទូរស័ព្ទ</label>
                 <div class="col-md-9">
                     <input type="text" autocomplete="off" name="phone" value="<?php echo isset($sales) ? $sales->phone : ''; ?>" class="form-control_new" id="phone">
+                    <input type="hidden" name="invoice_id" value="<?php echo isset($sales)? $sales->invoice_id : ''; ?>">
                 </div>
             </div>
         </div>

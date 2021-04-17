@@ -10,7 +10,7 @@
     <?php isset($content) ? $this->load->view($content) : ''; ?>
 
     <footer class="main">
-        &copy; 2021 <strong>Developed by មឿន ធុល</strong>.
+        &copy; 2021 <strong>Developed by មឿន ធុល and យាន​ សុវណ្ណរម្យ</strong>.
     </footer>
 
 </div>

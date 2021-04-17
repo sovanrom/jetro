@@ -16,15 +16,3 @@
     </div>
 </div>
 
-<div class="modal fade" id="confirmation" data-backdrop="static">
-    <div class="modal-dialog" style="width: 20%">
-        <div class="modal-content">
-            <div class="modal-header">Rental room</div>
-            <div class="modal-body">Are you sure to delete this record?</div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-danger btn-ok">Delete</a>
-            </div>
-        </div>
-    </div>
-</div>

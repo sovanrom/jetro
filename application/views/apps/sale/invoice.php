@@ -1,23 +1,80 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
-<!-- <?php var_dump($sale_details) ?> -->
-<div class="invoice_print" style="height: 210mm; width: 148mm;">
+<div class="invoice_print" style="height: 210mm; width: 148mm; color: black;">
 	<?php $i=0; ?>
-	<center><b style="font-size: 20px;">ចែត្រូ</b></center>
-	<div style="padding-top: 50px;"></div>
-	<table id="table1" style="border-collapse: collapse; width: 100%">
-		<!-- <tr>
-			<td width="65%" ><b>Buyer : </b><?php echo $sales->name ?></td>
+	<table style="width: 100%; border: none;">
+		<tr>
+			<td colspan="2" style="border: none;">
+				<img src="<?php echo base_url().'uploads/steel.jpg' ?>" height="45px">
+				<img src="<?php echo base_url().'uploads/zn.jpg' ?>" height="45px">
+
+			</td>
+			<td style="border: none;" >
+				<b style="text-align: center;font-size: 25px; font-family: 'Khmer OS Muol Light'; color: darkblue;">ចែ ត្រូ</b>
+			</td>
+			<td colspan="2" style="border: none; float: right; ">
+				<img src="<?php echo base_url().'uploads/zn2.jpeg' ?>" height="45px">
+				<img src="<?php echo base_url().'uploads/zn2.jpg' ?>" height="45px">
+			</td>
 		</tr>
 		<tr>
-			<td><b>Address : </b><?php echo $sales->address  ?></td>
-		</tr>
-		<tr class="start">
-			<td colspan="5"><b>Nº:</b> <?php echo $sales->phone; ?></td> 
+			<td colspan="5"​​​ style="border: none;">
+				<div style="text-align: center;">លក់និងចែកចាយស័ង្កសី ទីប ទរ និងដែកគ្រប់ប្រភេទ</div>
+			</td>
 		</tr>
 		<tr>
-			<td colspan="5"><b>Date :</b> <?php echo $sales->date; ?></td>
+			<td colspan="5" style="border: none;">
+				<div style="text-align: center;">ជាប់ផ្លូវជាតិលេខ៦ ភូមិថ្នល់ជាតិ ឃុំបារាយណ៍ ខេត្តកំពង់ធំ</div>
+			</td>
 		</tr>
- -->
+		<tr>
+			<td colspan="2" style="border: none; ">
+				<div style="text-align: left;">
+					អេស៊ីលីដាទាន់ចិត្ត 086 386 909 (Ouch Vicheka)<br>
+					ABA (Vicheka Ouch) <br>
+					KHR: 002534197 <br>
+					USD: 002534172 <br>
+				</div>
+			</td>
+			<td style="border: none;" >
+				<div>
+					<b style="text-align: center;font-size: 15px; font-family: 'Khmer OS Muol Light'; color: darkblue;">វិក័យប័ត្រ</b>
+				</div>
+			</td>
+			<td colspan="2" style="border: none; float: right; text-align: right; ">
+				<div>
+					លេខទំនាក់ទំនង ៖​​ 097 400 0338 <br>
+					097 635 6267 <br>
+					089 386 909 <br>
+					087 992 293 <br>
+				</div>
+			</td>
+		</tr>
+	</table>
+	<table style="border-collapse: collapse; width: 100%; margin-top: 10px;">
+		<tr class="start border2" >
+			<td colspan="3" width="60%">
+				លក់ជូន ៖ <?php echo $sales->name; ?> <br>
+			</td>
+			<td colspan="2" class="start">
+				លេខវិក័យប័ត្រ​ ៖ <?php echo $sales->invoice_id; ?> <br>
+			</td>
+		</tr>
+		<tr class="border2" >
+			<td colspan="3" width="60%">
+				លេខទូរសព្ទ៌ ៖​ <?php echo $sales->phone; ?> <br>
+			</td>
+			<td colspan="2">
+				កាលបរិច្ឆេទ ៖ <?php echo $sales->date; ?>
+			</td>
+		</tr>
+		<tr class="border2">
+			<td colspan="3" width="60%">
+				អាសយដ្ឋាន ៖​ <?php echo $sales->address; ?> <br>
+			</td>
+			<td colspan="2">
+			</td>
+		</tr>
+	</table>
 		<table id="table2" style="border-collapse: collapse; width: 100%">
 			<tr class="main">
 				<td width="10px" class="border2">Nº</td>
@@ -26,7 +83,6 @@
 				<td width="40px">ចំនួន</td>
 				<td width="40px">តម្លៃឯកតា</td>
 				<td width="70px">សរុប</td>
-
 			</tr>
 			<?php foreach ($sale_details as $sale_detail) : ?>
 				<?php $i++; ?>
@@ -39,7 +95,7 @@
 					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty).'$'; ?></td>
 				</tr>
 			<?php endforeach ?>
-			<tr class="body">
+			<tr class="body" style="height: <?php  ?> 400px;">
 				<td class="border2"></td>
 				<td></td>
 				<!-- <td></td> -->
@@ -48,27 +104,21 @@
 				<td></td>
 			</tr>
 			<tr >
-				<td colspan="4" class="right">Total :</td>
+				<td colspan="2" style="text-align: left; border: none;">* គ្រប់មុខទំនិញដែលបានជាវរួចមិនអាចដូរបានទេ។       1$=<?php  echo number_format($rate->rate). ' ៛' ?></td>
+				<td class="right"​ colspan="2">ប្រាក់សរុប​ ($) :</td>
 				<td width="70px" class="border"> <?php echo number_format($sales->total).'$'; ?></td>
 
 			</tr>
 			<tr >
-				<td colspan="4" class="right">Deposit :</td>
+				<td class="right" colspan="4" style="border-left: none;">ប្រាក់សរុប (​៛) :</td>
 				<td width="70px" class="border"><?php echo number_format($sales->total_khmer).'៛'; ?></td>
-
-			</tr>
-			<tr >
-				<td colspan="4" class="right">Rate :</td>
-				<td width="70px" class="border"><?php echo number_format($sales->rate).'៛'; ?></td>
 
 			</tr>
 		</table>
 		
-	</table>
-		<div><b>* Note :</b> bought products cannot be exchange to case!!!!</div>
-		<div class="customer_contact">
-			<div><u>Customer</u></div>
-			<div><u>Seller</u></div>
+		<div class="row" style="margin-top: 20px;">
+			<div class="col-sm-6" style="text-align: center;"><u>អ្នកទិញ</u></div>
+			<div class="col-sm-6" style="text-align: center;"><u>អ្នកលក់</u></div>
 		</div>
 </div>
 
@@ -76,18 +126,7 @@
 	.invoice_print{
 		/*width: 420px;
 		height: 595px;*/
-		padding-top: 50px;
-	}
-	#table1{
-	  border-top: 2px solid black;
-	  border-left: 2px solid black;
-	  border-right: 2px solid black;
-	  
-	}
-	#table1 td{
-		height: 25px;
-		text-align: left;
-		padding-left: 10px;
+		/*padding-top: 50px;*/
 	}
 	td{
 		border-right: 2px solid black;
@@ -110,7 +149,7 @@
 		/*border-bottom: 2px solid black;*/
 	}
 	.body{
-		height: 400px;
+		
 		border-bottom: 2px solid black;
 	}
 	.border{
@@ -129,11 +168,11 @@
 		display: flex;
 		justify-content: space-between;
 	}
-	.customer_contact{
+	/*.customer_contact{
 		padding-top: 20px;
 		display: flex;
 		justify-content: space-between;
-	}
+	}*/
 	/*.border3{
 		width: 100px;
 		height: 2px;
@@ -144,71 +183,15 @@
 
 <script type="text/javascript">
 	$(function () {
-
 	    
 	       $(this).find('#btnPrint').on('click', function(event) {
 	           event.preventDefault();
-	           Popup($('#invoice_print').html());
+	           printInvoice($('.print').html());
 	       });
-
-	       function Popup(data)
-	       {
-	           var divToPrint = $(this).find('#invoice_print');
-
-	           var newWin=window.open('','Print-Window'); 
-
-	           newWin.document.open();
-	           newWin.document.write('<html><head><title>Invoice</title><style>@page { size: A5; margin: 0;} h5 {font-size: 12px;} .pull-right { float: right;} </style>');
-	           newWin.document.write('<link rel="stylesheet" href="assets/css/neon-theme.css" type="text/css" />');
-	           newWin.document.write('<link rel="stylesheet" href="assets/js/datatables/responsive/css/datatables.responsive.css" type="text/css" />');
-	           newWin.document.write('<body onload="window.print()">'+data+'</body></html>');
-
-	           newWin.document.close();
-
-	           setTimeout(function(){newWin.close();},10);
-	           return true;
-	        }
-
-	    // function testinvoice($id='4') {
-	    //     $.ajax({
-	    //             url: base_url +'invoice/invoice/'+ $id,
-	    //             type: 'GET',
-	    //             dataType: 'html',
-	    //             success: function(html) {
-	    //                 $modal.find('.modal-title').html('Invoice');
-	    //                 $modal.find('.modal-body').html('<center><a id="btnPrint"'+
-	    //                         'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
-	    //                         'Print Invoice<i class="entypo-print"></i></a></center><div id="invoice_print">'+html+'</div>');
-	    //                 $modal.modal('show');
-	    //             }
-	    //         });
-	    // }
-
-	   function createUpdate() {      
-	        $.ajax({
-	            url: $('#form_invoice').attr('action'),
-	            type: 'POST',
-	            dataType: 'json',
-	            data: new FormData($('#form_invoice')[0]),
-	            processData: false,
-	            contentType: false,
-	            success: function(response) {
-	                if (response) {
-	                    $.ajax({
-	                        url: base_url +'invoice/invoice/'+ response,
-	                        type: 'GET',
-	                        dataType: 'html',
-	                        success: function(html) {
-	                            $modal.find('.modal-title').html('Invoice');
-	                            $modal.find('.modal-body').html('<center><a id="btnPrint"'+
-	                                   'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
-	                                   'Print Invoice<i class="entypo-print"></i></a></center><div id="invoice_print">'+html+'</div>');
-	                            $modal.modal('show');
-	                        }
-	                    });
-	                }
-	            }
-	        });
-	    }
+	       function printInvoice(ele) {
+	       	 document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
+	       	 window.print();
+	       	 document.body.innerHTML.close();
+	       }
 	});
 </script>
