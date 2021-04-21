@@ -95,7 +95,7 @@
 					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty).'$'; ?></td>
 				</tr>
 			<?php endforeach ?>
-			<tr class="body" style="height: <?php  ?> 400px;">
+			<tr class="body" style="height: <?php echo(450 - $i*15) ?>px;">
 				<td class="border2"></td>
 				<td></td>
 				<!-- <td></td> -->
@@ -117,8 +117,8 @@
 		</table>
 		
 		<div class="row" style="margin-top: 20px;">
-			<div class="col-sm-6" style="text-align: center;"><u>អ្នកទិញ</u></div>
-			<div class="col-sm-6" style="text-align: center;"><u>អ្នកលក់</u></div>
+			<div class="col-sm-6" style="float: left;"><u style="padding-left: 50px;">អ្នកទិញ</u></div>
+			<div class="col-sm-6" style="float: right;"><u style="padding-right: 50px;">អ្នកលក់</u></div>
 		</div>
 </div>
 
@@ -191,7 +191,7 @@
 	       function printInvoice(ele) {
 	       	 document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
 	       	 window.print();
-	       	 document.body.innerHTML.close();
+	       	 setInterval(function(){ location.reload(base_url+'admin/history'); }, 500);
 	       }
 	});
 </script>

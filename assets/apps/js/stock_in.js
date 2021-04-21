@@ -98,6 +98,23 @@ $(function () {
         });
     });
 
+
+    $('.main-content').on('click', "a[rel='print']", function(event) {
+        event.preventDefault();
+        alert('hi');
+        // $.ajax({
+        //     url: $(this).attr('href'),
+        //     type: 'GET',
+        //     dataType: 'html',
+        //     success: function(html) {
+        //         $modal.find('.modal-title').html('Stock In');
+        //         $modal.find('.modal-body').html(html);
+        //         $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
+        //         $modal.modal('show');
+        //     }
+        // });
+    });
+
     function createUpdate() {
         $.ajax({
             url: $('#form_stock_in').attr('action'),

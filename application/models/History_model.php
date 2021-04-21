@@ -14,18 +14,19 @@ class History_model extends MY_Model {
 	{
 		$this->load->library('datatables');
 
-		$this->datatables->select('id')
-			->select('name')
-			->select('phone')
-			->select('address')
+		$this->datatables->select('sales.id')
+			->select('customers.name as name')
+			->select('invoice_id')
+			->select('customers.phone as phone')
+			->select('customers.address as address')
 			->select('date')
 			->select('total')
 			->select('rate')
 			->select('total_khmer')
 			->select('is_paid')
 			->from($this->table)
-			->where('status', 1);
-
+			->where('sales.status', 1);
+			$this->db->join('customers', 'customers.id = sales.cus_id', 'left');
 
 		$edit = "<a href='" . base_url('admin/history/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
 		$actions = $edit;
@@ -40,31 +41,5 @@ class History_model extends MY_Model {
 		$this->datatables->unset_column('id');
 		return $this->datatables->generate();
 	}
-
-	// public function getProduct()
-	// {
-	// 	$this->load->library('datatables');
-
-	// 	$this->datatables->select('stockes.id')
-	// 		->select('products.code as product_id')
-	// 		->select('products.description as product_description')
-	// 		->select('stockes.price_out')
-	// 		->select('stockes.price_in')
-	// 		->select('stockes.qty')
-	// 		->select('supplier.company_name as company_id')
-	// 		->select('stockes.description')
-	// 		->from('stockes')
-	// 		->where('stockes.status', 1)
-	// 		->join('products', 'products.id = stockes.product_id', 'left')
-	// 		->join('supplier', 'supplier.id = stockes.company_id', 'left');
-
-
-	// 	// $edit = "<a href='" . base_url('admin/stock_in/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
-	// 	// $actions = $edit;
-
-	// 	$this->datatables->unset_column('id');
-	// 	return $this->datatables->generate();
-	// }
-
 
 }

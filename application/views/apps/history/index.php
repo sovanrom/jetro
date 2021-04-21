@@ -4,7 +4,7 @@
     <i class="entypo-pencil"></i> Edit
 </a>
 <a id="print" href="<?php echo base_url(); ?>admin/history/print/" rel='print' class="btn btn-primary pull-right" style="margin-left: 20px;">
-    <i class="entypo-print"></i> Print Stock
+    <i class="entypo-print"></i> Print Invoice
 </a>
 </div>
 <div style="padding-top: 10px" >

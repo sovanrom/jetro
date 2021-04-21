@@ -53,6 +53,7 @@
         border-top: 1px solid #ebebeb;
     } 
 </style>
+<div class="wrapcontent">
 <form role="form" class="form-horizontal " id="form_sale" action="<?php echo isset($sales)?  base_url().'admin/history/edit/'.$sales->id : base_url().'admin/sale/create' ; ?> " method="post">
 <div class="container-fluid">
 <div class="row">
@@ -64,6 +65,7 @@
                 <label for="name" class="col-md-3 control-label">ឈ្មោះអិតិថិជន</label>
                 <div class="col-md-9">
                     <input type="text" autocomplete="off" name="name"  value="<?php echo isset($sales) ? $sales->name : ''; ?>" class="form-control_new" id="name">
+                    <input type="hidden" name="cus_id" value="<?php echo isset($sales) ? $sales->cus_id : ''; ?>" >
                 </div>
             </div>
         </div>
@@ -132,7 +134,6 @@
                                     <input type="text" autocomplete="off"  class="form-control_new total" name="total[]" value="<?php echo $sale->qty * $sale->price; ?>" style="text-align: right" readonly >
                                 </td>
                                 </tr>
-                            <!-- <input type="hidden" name="created_at" value="<?php echo  $sale->created_at; ?>"> -->
                         <?php endforeach ?>
                     <?php else: ?>
                         <tr class="item-row">
@@ -181,20 +182,6 @@
                                       value="<?php echo (isset($sales)) ? number_format($sales->total_khmer).' ៛' : ''; ?>">
                                  </div>
                               </div>
-                              <!-- <div class="form-group" style="margin-right:-30px;">
-                                  <label class="col-sm-7 control-label">ទទួលប្រាក់:</label>
-                                  <div class="col-sm-5">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="paid_amount" name="paid_amount" style="text-align: right"
-                                      value="<?php echo (isset($sale)) ? $sale->paid_amount : ''; ?>">
-                                 </div>
-                              </div>
-                              <div class="form-group" style="margin-right:-30px;">
-                                  <label class="col-sm-7 control-label">លុយអាប់:</label>
-                                  <div class="col-sm-5">
-                                      <input type="text" autocomplete="off"  class="form-control_new" id="payback_amount" name="payback_amount" style="text-align: right"
-                                      value="<?php echo (isset($sale)) ? $sale->payback_amount : ''; ?>">
-                                 </div>
-                              </div> -->
                           </div>
                       </td>
                     </tr>
@@ -215,7 +202,7 @@
 </div>
 </div>
 </form>
-
+</div>
 
 <script type="text/javascript">
     $(function () {
@@ -369,13 +356,7 @@
                                 type: 'GET',    
                                 dataType: 'html',
                                 success: function(html) {
-                                    // window.location.replace(base_url+'admin/history');
-                                    $modal.find('.modal-title').html('Print Invoice'+'<a id="btnPrint"'+
-                                        'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
-                                        'Print Invoice<i class="entypo-print"></i></a>');
-                                    $modal.find('.modal-body').html('</center><div id="invoice_print">'+html+'</div>');
-                                    $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
-                                    $modal.modal('show');
+                                    $('.wrapcontent').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html+'</div>');
                                 }
                             });
                         }
@@ -435,7 +416,6 @@
              $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()) + ' ៛');
              $("#sale_detail > tbody > tr").find('#subtotal_show').val(subtotal.toFixed(2)+ ' $');
              $("#sale_detail > tbody > tr").find('#total').val(subtotal);
-             // $("#sale_detail > tbody > tr").find('#paid_amount').val((subtotal - $("#sale_detail > tbody > tr").find('#vat').val()).toFixed(2)+ ' $');
          }
 
     });

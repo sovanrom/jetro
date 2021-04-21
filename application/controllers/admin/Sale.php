@@ -28,12 +28,20 @@ class Sale extends MY_Controller {
 	public function create()
 	{
 		if (!empty($this->input->post())) {
-			$sale = array(
-				'name' => $this->input->post('name'),
-				'invoice_id' => strtotime($this->timestamp),
-				'phone' => $this->input->post('phone'),
+			$customer = array(
+			 	'name' => $this->input->post('name'),
+			 	'phone' => $this->input->post('phone'),
 				'address' => $this->input->post('address'),
+			);
+			$this->db->insert('customers', $customer);
+			$cus_id = $this->db->insert_id();
+			$sale = array(
+				// 'name' => $this->input->post('name'),s
+				'invoice_id' => strtotime($this->timestamp),
+				// 'phone' => $this->input->post('phone'),
+				// 'address' => $this->input->post('address'),
 				'rate' => $this->input->post('rate'),
+				'cus_id' => $cus_id,
 				'total' => $this->input->post('usd'),
 				'total_khmer' => $this->input->post('khmer'),
 				'date' => $this->timestamp,

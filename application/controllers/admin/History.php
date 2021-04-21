@@ -31,10 +31,11 @@ class History extends MY_Controller {
 	{
 		if (!empty($this->input->post())) {
 			$sale = array(
-				'name' => $this->input->post('name'),
+				// 'name' => $this->input->post('name'),
 				'invoice_id' => $this->input->post('invoice_id'),
-				'phone' => $this->input->post('phone'),
-				'address' => $this->input->post('address'),
+				// 'phone' => $this->input->post('phone'),
+				// 'address' => $this->input->post('address'),
+				'cus_id' => $this->input->post('cus_id'),
 				'rate' => $this->input->post('rate'),
 				'total' => $this->input->post('usd'),
 				'total_khmer' => $this->input->post('khmer'),
@@ -74,7 +75,23 @@ class History extends MY_Controller {
 			echo json_encode($message);
 			return '';
 		}
-		$data['sales'] = $this->sale->get_by_id($id);
+		// $data['sales'] = $this->sale->get_by_id($id);
+		$this->db->select('sales.id')
+			->select('customers.name as name')
+			->select('invoice_id')
+			->select('customers.phone as phone')
+			->select('customers.address as address')
+			->select('date')
+			->select('cus_id')
+			->select('total')
+			->select('rate')
+			->select('total_khmer')
+			->select('is_paid')
+			->from('sales')
+			->where('sales.status', 1)
+			->where('sales.id', $id)
+			->join('customers', 'customers.id = sales.cus_id', 'left');
+		$data['sales'] = $this->db->get()->row();
 		$data['sale_details'] = $this->sale->getDetails($id);
 		$data['categories'] = $this->sale->select('categories','name');
 		$this->db->where('description', 1);
@@ -98,7 +115,21 @@ class History extends MY_Controller {
 	}
 	public function print($id='')
 	{
-		$data['sales'] = $this->history->get_by_id($id);
+		$this->db->select('sales.id')
+			->select('customers.name as name')
+			->select('invoice_id')
+			->select('customers.phone as phone')
+			->select('customers.address as address')
+			->select('date')
+			->select('total')
+			->select('rate')
+			->select('total_khmer')
+			->select('is_paid')
+			->from('sales')
+			->where('sales.status', 1)
+			->where('sales.id', $id)
+			->join('customers', 'customers.id = sales.cus_id', 'left');
+		$data['sales'] = $this->db->get()->row();
 		$this->db->select('sale_details.id');
 		$this->db->select('sale_details.price');
 		$this->db->select('sale_details.qty');

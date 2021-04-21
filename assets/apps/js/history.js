@@ -32,7 +32,7 @@ $(function () {
                     $(nTd).html('<input type="checkbox" name="select" class="select" value="'+oData.id+'"/>');
                 }
             },
-            {data: 'id'},
+            {data: 'invoice_id'},
             {data: 'name'},
             {data: 'phone'},    
             {data: 'address'},    
@@ -90,6 +90,7 @@ $(function () {
                     dataType: 'html',
                     success: function(html) {
                         invoice = invoice.concat(html);
+                        // setInterval(function(){ location.reload(base_url+'admin/history'); }, 1000);
                         $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
                         // PrintElem(invoice);
                     }
