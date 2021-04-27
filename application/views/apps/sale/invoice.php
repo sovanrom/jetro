@@ -138,6 +138,7 @@
 	  	text-align: center;
 	}
 	.main{
+		height: 25px;
 		border-bottom: 2px solid black;
 	}
 	.start{
@@ -145,6 +146,8 @@
 	}
 	.end{
 		vertical-align: top;
+		margin-top: 5px;
+	  	margin-left: 5px;
 		/*height: 400px;*/
 		/*border-bottom: 2px solid black;*/
 	}

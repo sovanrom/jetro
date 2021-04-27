@@ -106,6 +106,6 @@ class Stock_in extends MY_Controller {
 	}
 	public function select2()
 	{
-		echo json_encode(['items' => $this->stock_in->select2($this->input->post('search'),'latin')]);
+		echo json_encode(['items' => $this->stock_in->select2($this->input->post('search'),'description')]);
 	}
 }

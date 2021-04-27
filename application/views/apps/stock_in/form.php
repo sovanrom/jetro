@@ -4,12 +4,16 @@
 
 <div class="form-group">
     <label for="product_id" class="col-sm-3 control-label">product_id</label>
+    <!-- select2 -->
+    <!-- <div class="col-sm-9">
+      <input type="text" name="product_id" class="form-control" id="product_id">
+    </div> -->
     <div class="col-sm-9">
        <select class="form-control" name="product_id" id="product_id" data-allow-clear="true" >
        <option value="">----</option>
            <?php foreach ($products as $product): ?>
                <option value="<?php echo $product->id ?>" data-description="<?php echo $product->description; ?>" <?php if(isset($stock_in)) echo($stock_in->product_id==$product->id)? 'selected':'' ;?>>
-                   <?php echo $product->code ;?>
+                   <?php echo $product->description ;?>
                </option>
            <?php endforeach ?>
        </select>

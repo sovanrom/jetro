@@ -20,6 +20,7 @@ $(function () {
         fnInitComplete: function(){
            $('.dataTables_filter').append($('#print').clone());
            $('.dataTables_filter').append($('#edit').clone());
+           $('.dataTables_filter').append($('#payment').clone());
         },
         ajax: {
             url: base_url + 'admin/history/all',
@@ -90,31 +91,39 @@ $(function () {
                     dataType: 'html',
                     success: function(html) {
                         invoice = invoice.concat(html);
-                        // setInterval(function(){ location.reload(base_url+'admin/history'); }, 1000);
                         $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
-                        // PrintElem(invoice);
                     }
                 });
         });
     });
 
-   function PrintElem(elem)
-    {
-        var mywindow = window.open('', 'PRINT');
+    $('.dataTables_filter').on('click',"a[rel='payment']",  function(event) {
+        event.preventDefault();
+        var invoice="";
+        selected();
+        var url = base_url+'admin/history/print/';
+        $.each(selectedID,function(index, val) {
+                $.ajax({
+                    url: url+val,
+                    type: 'GET',    
+                    dataType: 'html',
+                    success: function(html) {
+                        invoice = invoice.concat(html);
+                    }
+                });
+        });
+        $.ajax({
+            url: $(this).attr('href'),
+            type: 'GET',    
+            dataType: 'html',
+            data: {data:selectedID},
+            success: function(html) {
+                setTimeout(function(){ $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html
+                    +invoice+'</div>'); }, 1000);
+            }
+        });
+    });
 
-        mywindow.document.write('<html><head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/paper-css/0.3.0/paper.css">');
-        mywindow.document.write('</head><body>');
-        mywindow.document.write('<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+elem);
-        mywindow.document.write('</body></html>');
-
-        mywindow.document.close(); // necessary for IE >= 10
-        mywindow.focus(); // necessary for IE >= 10*/
-
-        mywindow.print();
-        // mywindow.close();
-
-        return true;
-    }
 
     $('.dataTables_filter').on('click',"a[rel='edit']", function(event) {
         event.preventDefault();

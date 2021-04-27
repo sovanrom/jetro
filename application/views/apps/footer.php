@@ -47,6 +47,7 @@
 <script src="<?php echo base_url(); ?>assets/neon/js/neon-custom.js"></script>
 <style type="text/css">
     body{
+        font-size: 13px;
         font-family: 'Khmer OS Battambang';
     }
 </style>

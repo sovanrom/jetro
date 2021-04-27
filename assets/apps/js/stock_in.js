@@ -51,6 +51,29 @@ $(function () {
         $(this).find('input.icheck').iCheck({
             checkboxClass: 'icheckbox_square-blue'
         });
+        // $(this).find('input[name="product_id"]').select2({
+        //     minimumInputLength: 2,
+        //     ajax: {
+        //         url: base_url + 'admin/product/select2',
+        //         type: 'POST',
+        //         dataType: 'json',
+        //         quietMillis: 250,
+        //         data: function (term) {
+        //             return {
+        //                 search: term
+        //             };
+        //         },
+        //         results: function (data, page) {
+        //             return {
+        //                 results: data.items
+        //             };
+        //         },
+        //         cache: false
+        //     }
+        // });
+        // if ($(this).find('#product_id').data('id')!==0) {
+        //     $(this).find('input[name="product_id"]').select2("data", {id: $(this).find('#product_id').data('id'), text: $(this).find('#product_id').data('text')});
+        // }
     });
 
     $table.on('click', '.edit', function(e) {
@@ -101,7 +124,7 @@ $(function () {
 
     $('.main-content').on('click', "a[rel='print']", function(event) {
         event.preventDefault();
-        alert('hi');
+        alert('មិនទាន់ធ្វើទេ');
         // $.ajax({
         //     url: $(this).attr('href'),
         //     type: 'GET',

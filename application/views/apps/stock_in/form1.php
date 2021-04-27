@@ -7,7 +7,7 @@
        <option value="">----</option>
            <?php foreach ($products as $product): ?>
                <option value="<?php echo $product->id ?>" data-description="<?php echo $product->description; ?>" <?php if(isset($stock_in)) echo($stock_in->product_id==$product->id)? 'selected':'' ;?>>
-                   <?php echo $product->code ;?>
+                   <?php echo $product->description ;?>
                </option>
            <?php endforeach ?>
        </select>

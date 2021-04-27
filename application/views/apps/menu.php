@@ -28,7 +28,7 @@
             </li>
             <li class="payments">
                 <a  href="<?= admin_url('payment'); ?>">
-                    <span><i class="entypo-dot"></i>Payment</span>
+                    <span><i class="entypo-dot"></i>Report</span>
                 </a>
             </li>
         </ul>

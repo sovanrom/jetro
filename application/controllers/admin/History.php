@@ -140,9 +140,26 @@ class History extends MY_Controller {
 		$this->db->from('sale_details');
 		$this->db->join('products', 'products.id = sale_details.product_id');
 		$data['sale_details'] = $this->db->get()->result();
+		$this->db->select('rate');
+		$this->db->where('status', 1);
 		$data['rate'] = $this->db->get('rates')->row();
 		$this->load->view('apps/sale/invoice', $data);
 	}
+	public function payment()
+	{
+		$id = count($this->input->get('data'));
+		$getData = array();
+		for($i=0;$i<$id;$i++){
+			$newData = $this->history->sum($this->input->get('data')[$i]);
+			array_push($getData, $newData);
+		}
+		$data['sales'] = $getData;
+		$this->db->select('rate');
+		$this->db->where('status', 1);
+		$data['rate'] = $this->db->get('rates')->row();
+		$this->load->view('apps/sale/sum_invoice',$data);
+	}
+
 	public function select2()
 	{
 		echo json_encode(['items' => $this->history->select2($this->input->post('search'),'latin')]);

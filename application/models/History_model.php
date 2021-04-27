@@ -42,4 +42,22 @@ class History_model extends MY_Model {
 		return $this->datatables->generate();
 	}
 
+	public function sum($id='')
+	{
+		$this->db->select('sales.id')
+			->select('customers.name as name')
+			->select('invoice_id')
+			->select('customers.phone as phone')
+			->select('customers.address as address')
+			->select('date')
+			->select('total')
+			->select('rate')
+			->select('total_khmer')
+			->select('is_paid')
+			->from('sales')
+			->where('sales.status', 1)
+			->where('sales.id', $id)
+			->join('customers', 'customers.id = sales.cus_id', 'left');
+		return $this->db->get()->row();
+	}
 }

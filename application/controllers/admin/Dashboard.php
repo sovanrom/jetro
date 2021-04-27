@@ -15,7 +15,6 @@ class Dashboard extends My_Controller {
 	    if (!$this->aauth->is_loggedin()) {
             redirect('/login');
         }
-		$data['scripts'] = array('dashboard','autosearch');
         $this->db->where('status', 1);
 		$this->db->select('rate');
 		$data['rate'] = $this->db->get('rates')->row();
@@ -33,19 +32,19 @@ class Dashboard extends My_Controller {
 		return '';
 	}
 
-	public function get_unpaid()
-	{
-		$this->db->select('invoice.id')
-		 		 ->select("concat(`rooms`.`name`,'\n\r',stayings.staying_name,'\n\r',types.name) as title")
-		 		 ->select('stayings.next_paid_date as start')
-			->from('stayings')
-			->join('rooms', 'rooms.id = stayings.room_id')
-            ->join('invoice', 'invoice.id = stayings.last_invoice_id','left')
-            ->join('types', 'types.id = stayings.type_id','left')
-			->where('stayings.next_paid_date >=', date('Y-m-d H:i:s', strtotime($this->input->post('start'))))
-			->where('stayings.next_paid_date <=', date('Y-m-d H:i:s', strtotime($this->input->post('end'))));
+	// public function get_unpaid()
+	// {
+	// 	$this->db->select('invoice.id')
+	// 	 		 ->select("concat(`rooms`.`name`,'\n\r',stayings.staying_name,'\n\r',types.name) as title")
+	// 	 		 ->select('stayings.next_paid_date as start')
+	// 		->from('stayings')
+	// 		->join('rooms', 'rooms.id = stayings.room_id')
+ //            ->join('invoice', 'invoice.id = stayings.last_invoice_id','left')
+ //            ->join('types', 'types.id = stayings.type_id','left')
+	// 		->where('stayings.next_paid_date >=', date('Y-m-d H:i:s', strtotime($this->input->post('start'))))
+	// 		->where('stayings.next_paid_date <=', date('Y-m-d H:i:s', strtotime($this->input->post('end'))));
 
-		echo json_encode(['stayings' => $this->db->get()->result()]);
-	}
+	// 	echo json_encode(['stayings' => $this->db->get()->result()]);
+	// }
 
 }
