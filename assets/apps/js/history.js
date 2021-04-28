@@ -90,7 +90,15 @@ $(function () {
                     type: 'GET',    
                     dataType: 'html',
                     success: function(html) {
-                        invoice = invoice.concat(html);
+                        // invoice = invoice.concat(html);
+                        // $modal.find('.modal-title').html('Print Invoice');
+                        // $modal.find('.modal-body').html(
+                        //     '<center><a id="btnPrint"'+
+                        //     'class="btn btn-default btn-icon icon-left hidden-print pull-right">'+
+                        //     'Print Invoice<i class="entypo-print"></i></a></center><div id="invoice_print">'+invoice+'</div>'
+                        // );
+                        // $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
+                        // $modal.modal('show');
                         $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
                     }
                 });
@@ -99,29 +107,35 @@ $(function () {
 
     $('.dataTables_filter').on('click',"a[rel='payment']",  function(event) {
         event.preventDefault();
-        var invoice="";
         selected();
-        var url = base_url+'admin/history/print/';
-        $.each(selectedID,function(index, val) {
-                $.ajax({
-                    url: url+val,
-                    type: 'GET',    
-                    dataType: 'html',
-                    success: function(html) {
-                        invoice = invoice.concat(html);
-                    }
-                });
-        });
-        $.ajax({
-            url: $(this).attr('href'),
-            type: 'GET',    
-            dataType: 'html',
-            data: {data:selectedID},
-            success: function(html) {
-                setTimeout(function(){ $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html
-                    +invoice+'</div>'); }, 1000);
-            }
-        });
+         if (selectedID.length < 1) {
+            alert('Please check at least one !!');
+        }
+        else{
+            var invoice="";
+            selected();
+            var url = base_url+'admin/history/print/';
+            $.each(selectedID,function(index, val) {
+                    $.ajax({
+                        url: url+val,
+                        type: 'GET',    
+                        dataType: 'html',
+                        success: function(html) {
+                            invoice = invoice.concat(html);
+                        }
+                    });
+            });
+            $.ajax({
+                url: $(this).attr('href'),
+                type: 'GET',    
+                dataType: 'html',
+                data: {data:selectedID},
+                success: function(html) {
+                    setTimeout(function(){ $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html
+                        +invoice+'</div>'); }, 500);
+                }
+            });
+        }
     });
 
 

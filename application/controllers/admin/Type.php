@@ -28,6 +28,7 @@ class Type extends MY_Controller {
 		if (!empty($this->input->post())) {
 			$type = array(
 				'name' => $this->input->post('name'),
+				'pref' => $this->input->post('pref'),
 				'description' => $this->input->post('description'),
 				'created_at' => $this->timestamp,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
@@ -44,6 +45,7 @@ class Type extends MY_Controller {
 		if (!empty($this->input->post())) {
 			$type = array(
 				'name' => $this->input->post('name'),
+				'pref' => $this->input->post('pref'),
 				'description' => $this->input->post('description'),
 				'updated_at' => $this->timestamp,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0

@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
-<div class="invoice_print" style="height: 210mm; width: 148mm; color: black;">
+<div class="invoice_print" style="height: 220mm; width: 148mm; color: black;">
 	<?php $i=0; ?>
 	<table style="width: 100%; border: none;">
 		<tr>
@@ -192,7 +192,8 @@
 	           printInvoice($('.print').html());
 	       });
 	       function printInvoice(ele) {
-	       	 document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
+	       	 document.body.innerHTML = ele;
+	       	 // document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
 	       	 window.print();
 	       	 setInterval(function(){ location.reload(base_url+'admin/history'); }, 500);
 	       }

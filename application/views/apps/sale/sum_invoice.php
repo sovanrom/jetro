@@ -61,7 +61,7 @@
 					<!-- <td width="50px"><?php echo $sale_detail->code; ?></td> -->
 					<td width="210px" style="text-align: left;"><?php echo $sale->invoice_id; ?></td>
 					<td width="70px"><?php echo $sale->date; ?></td>
-					<td width="70px"><?php echo $sale->total .' $' ;?></td>
+					<td width="70px"><?php echo number_format($sale->total) .' $' ;?></td>
 				</tr>
 			<?php endforeach ?>	
 			<tr class="body" style="height: <?php echo(450 - $i*15) ?>px;order-bottom: 2px solid black;">
@@ -81,10 +81,10 @@
 			<div style="float: left;">វិក័យប័ត្រសរុប  = ..........................................................................................</div><div style="float: right;"> <?php echo count($sales); ?> </div>
 		</div>
 		<div class="row">
-			<div style="float: left;">ទឹកប្រាក់សរុបជាដុល្លារ  = ...............................................................................</div><div style="float: right;"><?php echo $total .' $' ; ?></div>
+			<div style="float: left;">ទឹកប្រាក់សរុបជាដុល្លារ  = ...............................................................................</div><div style="float: right;"><?php echo number_format($total) .' $' ; ?></div>
 		</div>
 		<div class="row">
-			<div style="float: left;">ទឹកប្រាក់សរុបជារៀល  = ................................................................................</div><div style="float: right;"><?php echo $totalKhmer .' ៛' ; ?></div>
+			<div style="float: left;">ទឹកប្រាក់សរុបជារៀល  = ................................................................................</div><div style="float: right;"><?php echo number_format($totalKhmer) .' ៛' ; ?></div>
 		</div>
 	</div>
 
@@ -101,10 +101,11 @@
 	           printInvoice($('#history_wrapper').html());
 	       });
 	       function printInvoice(ele) {
-	       	 document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
+	       	 document.body.innerHTML = ele;
+	       	 // document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;
 	       	 window.print();
 	       	 setInterval(function(){ location.reload(base_url+'admin/history'); }, 500);
-	       	 $('.dataTables_filter').find("a[rel='print']").trigger('click');
+	       	 // $('.dataTables_filter').find("a[rel='print']").trigger('click');
 	       }
 	});
 </script>

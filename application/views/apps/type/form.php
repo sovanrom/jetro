@@ -6,6 +6,12 @@
     	<input type="text" name="name" value="<?php echo isset($type) ? $type->name : ''; ?>" class="form-control" id="name">
     </div>
 </div>
+<div class="form-group">
+    <label for="pref" class="col-sm-2 control-label">pref</label>
+    <div class="col-sm-9">
+        <input type="text" name="pref" value="<?php echo isset($type) ? $type->pref : ''; ?>" class="form-control" id="pref">
+    </div>
+</div>
 
 <div class="form-group">
     <label for="description" class="col-sm-2 control-label">Description</label>
