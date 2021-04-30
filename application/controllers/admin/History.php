@@ -31,10 +31,10 @@ class History extends MY_Controller {
 	{
 		if (!empty($this->input->post())) {
 			$sale = array(
-				// 'name' => $this->input->post('name'),
+				'name' => $this->input->post('name'),
 				'invoice_id' => $this->input->post('invoice_id'),
-				// 'phone' => $this->input->post('phone'),
-				// 'address' => $this->input->post('address'),
+				'phone' => $this->input->post('phone'),
+				'address' => $this->input->post('address'),
 				'cus_id' => $this->input->post('cus_id'),
 				'rate' => $this->input->post('rate'),
 				'total' => $this->input->post('usd'),
@@ -113,7 +113,7 @@ class History extends MY_Controller {
 	{
 		$this->load->view('apps/history/productPopup');
 	}
-	public function print($id='')
+	public function printInvoice($id='')
 	{
 		$this->db->select('sales.id')
 			->select('customers.name as name')
@@ -151,6 +151,7 @@ class History extends MY_Controller {
 		$getData = array();
 		for($i=0;$i<$id;$i++){
 			$newData = $this->history->sum($this->input->get('data')[$i]);
+			$this->history->update($this->input->get('data')[$i], array('is_paid'=>1));
 			array_push($getData, $newData);
 		}
 		$data['sales'] = $getData;

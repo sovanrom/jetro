@@ -30,13 +30,13 @@ $(function () {
             {data: 'actions',  width: '1%', orderable: false, searchable: false},
             {data: 'product_id'},
             {data: 'product_description'},
-            {data: 'price_in',render: function (data, type, row) {
-                return "<center>"+data+" $</center>";
-            }},
+            // {data: 'price_in',render: function (data, type, row) {
+            //     return "<center>"+data+" $</center>";
+            // }},
             {data: 'price_out',render: function (data, type, row) {
                 return "<center>"+data+" $</center>";
             }},
-            {data: 'qty'},
+            // {data: 'qty'},
             {data: 'company_id'}   
         ],
         order: [[ 0, "desc" ]]

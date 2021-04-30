@@ -91,8 +91,8 @@
 					<!-- <td width="50px"><?php echo $sale_detail->code; ?></td> -->
 					<td width="210px" style="text-align: left;"><?php echo $sale_detail->description; ?></td>
 					<td width="40px"><?php echo $sale_detail->qty ?></td>
-					<td width="40px"><?php echo number_format($sale_detail->price).'$'; ?></td>
-					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty).'$'; ?></td>
+					<td width="40px"><?php echo number_format($sale_detail->price,2,'.','').'$'; ?></td>
+					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty,2,'.','').'$'; ?></td>
 				</tr>
 			<?php endforeach ?>
 			<tr class="body" style="height: <?php echo(450 - $i*15) ?>px;">
@@ -106,7 +106,7 @@
 			<tr >
 				<td colspan="2" style="text-align: left; border: none;">* គ្រប់មុខទំនិញដែលបានជាវរួចមិនអាចដូរបានទេ។       1$=<?php  echo number_format($rate->rate). ' ៛' ?></td>
 				<td class="right"​ colspan="2">ប្រាក់សរុប​ ($) :</td>
-				<td width="70px" class="border"> <?php echo number_format($sales->total).'$'; ?></td>
+				<td width="70px" class="border"> <?php echo number_format($sales->total,2,'.','').'$'; ?></td>
 
 			</tr>
 			<tr >
@@ -190,6 +190,10 @@
 	       $(this).find('#btnPrint').on('click', function(event) {
 	           event.preventDefault();
 	           printInvoice($('.print').html());
+	       });
+	       $(this).find('#btnBack').on('click', function(event) {
+	           event.preventDefault();
+	           location.reload(base_url+'admin/history');
 	       });
 	       function printInvoice(ele) {
 	       	 document.body.innerHTML = ele;

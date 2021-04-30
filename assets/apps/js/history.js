@@ -90,7 +90,7 @@ $(function () {
                     type: 'GET',    
                     dataType: 'html',
                     success: function(html) {
-                        // invoice = invoice.concat(html);
+                        invoice = invoice.concat(html);
                         // $modal.find('.modal-title').html('Print Invoice');
                         // $modal.find('.modal-body').html(
                         //     '<center><a id="btnPrint"'+
@@ -99,7 +99,7 @@ $(function () {
                         // );
                         // $modal.find('#click_submit').html('<i class="fa fa-save"></i>&nbsp; Save');
                         // $modal.modal('show');
-                        $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
+                        $('#history_wrapper').html('<div class="print" ><a id="btnBack" class="btn btn-default  hidden-print btn-icon icon-left  pull-left">Back <i class="entypo-back"></i></a><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+invoice+'</div>');
                     }
                 });
         });
@@ -114,7 +114,7 @@ $(function () {
         else{
             var invoice="";
             selected();
-            var url = base_url+'admin/history/print/';
+            var url = base_url+'admin/history/printInvoice/';
             $.each(selectedID,function(index, val) {
                     $.ajax({
                         url: url+val,
@@ -131,7 +131,7 @@ $(function () {
                 dataType: 'html',
                 data: {data:selectedID},
                 success: function(html) {
-                    setTimeout(function(){ $('#history_wrapper').html('<div class="print" ><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html
+                    setTimeout(function(){ $('#history_wrapper').html('<div class="print" ><a id="btnBack" class="btn btn-default  hidden-print btn-icon icon-left  pull-left">Back <i class="entypo-back"></i></a><a id="btnPrint"class="btn btn-default btn-icon icon-left hidden-print pull-right">Print Invoice<i class="entypo-print"></i></a>'+html
                         +invoice+'</div>'); }, 500);
                 }
             });

@@ -86,8 +86,14 @@
             <div class="form-group">
                 <label for="address" class="col-md-3 control-label">អាសយដ្ឋាន</label>
                 <div class="col-md-9"> 
-                    <textarea name="address" class="form-control_new"><?php echo isset($sales)? $sales->address : '' ; ?></textarea>
+                    <textarea name="address" class="form-control_new " id="address"><?php echo isset($sales)? $sales->address : '' ; ?></textarea>
                 </div>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-10"></div>
+            <div class="col-sm-2">
+                <a class="btn btn-info verify" >Verify</a>
             </div>
         </div>
     </div>
@@ -124,8 +130,10 @@
                                 </td>
 
                                 <td>
-                                    <input type="text" autocomplete="off" name="price[]"  class="form-control_new price" readonly style="text-align: center"
+                                    <input type="hidden" autocomplete="off" name="price[]"  class="form-control_new price"  style="text-align: center"
                                                value="<?php echo $sale->price ?>" >
+                                    <input type="text" autocomplete="off" value="<?php echo $sale->price ?>"  class="form-control_new price_show" >
+
                                 </td>
                                 <td>
                                     <input type="number" name="qty[]"  min="1" class="qty form-control_new" style="text-align: center" value="<?php echo $sale->qty; ?>" >
@@ -248,6 +256,51 @@
             minimumResultsForSearch: -1
         });
 
+        function validateForm(){
+            var name = $('#name').val();
+            var phone = $('#phone').val();
+            var address = $('#address').val();
+            if (name == "") {
+                alert("សូមបំពេញឈ្មោះ");
+                return 0;
+            }
+            if (phone == "") {
+                alert("សូមបំពេញលេខទូរសព្ទ៍");
+                return 0;
+            }
+            if (address == "") {
+                alert("សូមបំពេញអាសយដ្ឋាន");
+                return 0;
+            }
+            
+            if(name != "" && phone !="" && address != "" ){
+                return 1;
+            }
+        }
+
+       $(this).on('click', '.verify', function(event) {
+            event.preventDefault();
+            var phone = $('#phone').val();
+           $.ajax({
+               url: base_url+'admin/sale/verify/'+phone,
+               type: 'POST',
+               dataType: 'json',
+               success: function(response) {
+                   console.log(response);
+                   if (response == null) {
+                    alert('This is new customer!');
+                   }
+                   if(response != null){
+                        $('#name').val(response.name);
+                        $('#phone').val(response.phone);
+                        $('#address').text(response.address);
+                        $('#cus_id').text(response.cus_id);
+                   }
+                }
+
+           })
+        });
+
         $modal.on('show.bs.modal', function() {
             $(this).find('input.icheck').iCheck({
                 checkboxClass: 'icheckbox_square-blue'
@@ -337,7 +390,10 @@
         $(this).on('click', '#click_submit', function(event) {
             event.preventDefault();
             /* Act on the event */
-            createUpdate();
+            var validate = validateForm();
+            if (validate == 1) {
+                createUpdate();
+            }
         });
 
         function createUpdate() {
@@ -352,7 +408,7 @@
                     if(response.status == '1'){
                         if (response.id != '0') {
                             $.ajax({
-                                url: base_url+'admin/history/print/'+response.id,
+                                url: base_url+'admin/history/printInvoice/'+response.id,
                                 type: 'GET',    
                                 dataType: 'html',
                                 success: function(html) {
@@ -387,16 +443,16 @@
         });
         $('#sale_detail').on('input', '.qty', function(event) {
             event.preventDefault();
-           $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.price').val()));
-           $(this).closest('tr').find('.total').val($(this).val() * $(this).closest('tr').find('.price').val());
+           $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.price').val()).toFixed(2));
+           $(this).closest('tr').find('.total').val(($(this).val() * $(this).closest('tr').find('.price').val()).toFixed(2) );
            subTotal();
         });
          $('#sale_detail').on('input', '.price_show', function(event) {
             event.preventDefault();
             $(this).closest('tr').find('.price').val($(this).val().split('.'));
             if ($(this).closest('tr').find('.qty').val()) {
-                $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.qty').val()));
-                $(this).closest('tr').find('.total').val($(this).val() * $(this).closest('tr').find('.qty').val());
+                $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.qty').val()).toFixed(2));
+                $(this).closest('tr').find('.total').val(($(this).val() * $(this).closest('tr').find('.qty').val()).toFixed(2));
                 subTotal();
             }
         });
@@ -415,7 +471,7 @@
              $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()));
              $("#sale_detail > tbody > tr").find('#khmer').val((subtotal*$('.rate').val()) + ' ៛');
              $("#sale_detail > tbody > tr").find('#subtotal_show').val(subtotal.toFixed(2)+ ' $');
-             $("#sale_detail > tbody > tr").find('#total').val(subtotal);
+             $("#sale_detail > tbody > tr").find('#total').val(subtotal.toFixed(2));
          }
 
     });

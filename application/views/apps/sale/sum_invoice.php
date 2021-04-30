@@ -100,6 +100,10 @@
 	           event.preventDefault();
 	           printInvoice($('#history_wrapper').html());
 	       });
+	        $(this).find('#btnBack').on('click', function(event) {
+	           event.preventDefault();
+	           location.reload(base_url+'admin/history');
+	       });
 	       function printInvoice(ele) {
 	       	 document.body.innerHTML = ele;
 	       	 // document.body.innerHTML = '<style>@page { size: A5, margin-top:10px,margin-left:10px}</style>'+ele;

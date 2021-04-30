@@ -61,6 +61,6 @@ class Customer extends MY_Controller {
 	}
 	public function select2()
 	{
-		echo json_encode(['items' => $this->customer->select2($this->input->post('search'),'latin')]);
+		echo json_encode(['items' => $this->customer->select2($this->input->post('search'),'z')]);
 	}
 }

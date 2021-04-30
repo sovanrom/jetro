@@ -28,9 +28,9 @@ class Stock_in extends MY_Controller {
 			$stock_in = array(
 				'product_id' => $this->input->post('product_id'),
 				'company_id' => $this->input->post('company'),
-				'price_in' => $this->input->post('price_in'),
+				// 'price_in' => $this->input->post('price_in'),
 				'price_out' => $this->input->post('price_out'),
-				'qty' => $this->input->post('qty'),
+				// 'qty' => $this->input->post('qty'),
 				// 'description' => $this->input->post('description'),
 				'created_at' => $this->timestamp,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
@@ -57,9 +57,9 @@ class Stock_in extends MY_Controller {
 			$stock_out = array(
 				'product_id' => $this->input->post('product_id'),
 				'company_id' => $this->input->post('company'),
-				'price_in' => $this->input->post('price_in'),
+				// 'price_in' => $this->input->post('price_in'),
 				'price_out' => $this->input->post('price_out'),
-				'qty' => $this->input->post('qty'),
+				// 'qty' => $this->input->post('qty'),
 				// 'description' => $this->input->post('description'),
 				'created_at' => $this->timestamp,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0
@@ -88,9 +88,9 @@ class Stock_in extends MY_Controller {
 			$stock_in = array(
 				'product_id' => $this->input->post('product_id'),
 				'company_id' => $this->input->post('company'),
-				'price_in' => $this->input->post('price_in'),
+				// 'price_in' => $this->input->post('price_in'),
 				'price_out' => $this->input->post('price_out'),
-				'qty' => $this->input->post('qty'),
+				// 'qty' => $this->input->post('qty'),
 				// 'description' => $this->input->post('description'),
 				'updated_at' => $this->timestamp,
 				'status' => ($this->input->post('status') == 'on') ? 1 : 0

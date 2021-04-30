@@ -14,11 +14,11 @@ class History_model extends MY_Model {
 	{
 		$this->load->library('datatables');
 
-		$this->datatables->select('sales.id')
-			->select('customers.name as name')
+		$this->datatables->select('id')
+			->select('name')
 			->select('invoice_id')
-			->select('customers.phone as phone')
-			->select('customers.address as address')
+			->select('phone')
+			->select('address')
 			->select('date')
 			->select('total')
 			->select('rate')
@@ -26,7 +26,7 @@ class History_model extends MY_Model {
 			->select('is_paid')
 			->from($this->table)
 			->where('sales.status', 1);
-			$this->db->join('customers', 'customers.id = sales.cus_id', 'left');
+			// $this->db->join('customers', 'customers.id = sales.cus_id', 'left');
 
 		$edit = "<a href='" . base_url('admin/history/edit/$1') . "' class='edit' title='edit'><i class='entypo-pencil'></i></a>";
 		$actions = $edit;

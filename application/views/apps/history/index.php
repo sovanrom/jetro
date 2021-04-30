@@ -3,7 +3,7 @@
 <a id="edit" href="<?php echo base_url(); ?>admin/history/edit/" rel='edit' class="btn btn-info pull-right" style="margin-left: 20px;">
     <i class="entypo-pencil"></i> Edit
 </a>
-<a id="print" href="<?php echo base_url(); ?>admin/history/print/" rel='print' class="btn btn-info pull-right" style="margin-left: 20px;">
+<a id="print" href="<?php echo base_url(); ?>admin/history/printInvoice/" rel='print' class="btn btn-info pull-right" style="margin-left: 20px;">
     <i class="entypo-print"></i> Print Invoice
 </a>
 <a id="payment" href="<?php echo base_url(); ?>admin/history/payment/" rel='payment' class="btn btn-info pull-right" style="margin-left: 20px;">

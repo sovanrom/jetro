@@ -27,12 +27,12 @@
 </div>
 
 
-<div class="form-group">
+<!-- <div class="form-group">
     <label for="price_in" class="col-sm-3 control-label">តម្លៃទិញចូល</label>
     <div class="col-sm-9">
         <input type="number" name="price_in" value="<?php echo isset($stock_in) ? $stock_in->price_in : ''; ?>" class="form-control" id="price_in">
     </div>
-</div>
+</div> -->
 
 <div class="form-group">
     <label for="price_out" class="col-sm-3 control-label">តម្លៃលក់ចេញ</label>
@@ -56,12 +56,12 @@
 </div>
 
 
-<div class="form-group">
+<!-- <div class="form-group">
     <label for="qty" class="col-sm-3 control-label">ចំនួន</label>
     <div class="col-sm-9">
         <input type="number" name="qty" value="<?php echo isset($stock_in) ? $stock_in->qty : ''; ?>" class="form-control" id="qty">
     </div>
-</div>
+</div> -->
 <!-- 
 <div class="form-group">
     <label for="description" class="col-sm-3 control-label">Description</label>

@@ -75,5 +75,10 @@ class Sale_model extends MY_Model {
 		return $this->db->get()->result();	
 	}
 
-
+	public function verify($phone='')
+	{
+		$this->db->select('*');
+		$this->db->where('phone', $phone);
+		return $this->db->get('customers')->row();
+	}
 }

@@ -43,12 +43,12 @@
 </div>
 
 
-<div class="form-group">
+<!-- <div class="form-group">
     <label for="qty" class="col-sm-3 control-label">ចំនួន</label>
     <div class="col-sm-9">
         <input type="number" name="qty" value="<?php echo isset($stock_in) ? $stock_in->qty : ''; ?>" class="form-control" id="qty">
     </div>
-</div>
+</div> -->
 <!-- 
 <div class="form-group">
     <label for="description" class="col-sm-3 control-label">Description</label>

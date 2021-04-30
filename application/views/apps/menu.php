@@ -101,7 +101,7 @@
            
         </ul>
     </li>
-   
+   <!-- 
         <li class="security has-sub root-level">
             <a href="#">
                 <i class="entypo-key"></i>
@@ -119,6 +119,6 @@
                         <span class="nav-label">Group Permission</span></a>
                 </li>
             </ul>
-        </li>
+        </li> -->
     
 </ul>
