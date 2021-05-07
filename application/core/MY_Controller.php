@@ -15,8 +15,8 @@ class MY_Controller extends CI_Controller {
 		$this->user = $this->aauth->get_user_id();
 		$this->timestamp = date('Y-m-d H:i:s');
 		$this->aauth->is_loggedin() ? '' : redirect('login','refresh');
-        $this->Settings = $this->site->get_setting();
-        $this->data['Settings'] = $this->Settings;
+        // $this->Settings = $this->site->get_setting();
+        // $this->data['Settings'] = $this->Settings;
 
         if (file_exists(APPPATH . 'controllers' . DIRECTORY_SEPARATOR . 'App.php')) {
             define('ADM', 1);

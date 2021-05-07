@@ -57,6 +57,8 @@ class History extends MY_Controller {
 						'sale_id' => $id,
 				 		'product_id' => $this->input->post('item_id')[$key],
 				 		'price' => $this->input->post('price')[$key],
+				 		'width' => $this->input->post('width')[$key],
+				 		'height' => $this->input->post('height')[$key],
 				 		'qty' => $this->input->post('qty')[$key]
 				];
 
@@ -133,6 +135,8 @@ class History extends MY_Controller {
 		$this->db->select('sale_details.id');
 		$this->db->select('sale_details.price');
 		$this->db->select('sale_details.qty');
+		$this->db->select('sale_details.width');
+		$this->db->select('sale_details.height');
 		$this->db->select('products.code');
 		$this->db->select('products.description');
 		$this->db->where('sale_id', $id);

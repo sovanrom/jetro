@@ -6,7 +6,7 @@ class Dashboard extends My_Controller {
 	public function __construct()
 	{
 		parent::__construct();
-        $this->load->model('Dashboard_model','dashboard');
+        // $this->load->model('Dashboard_model','dashboard');
         $this->load->library("Aauth");
 	}
 

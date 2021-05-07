@@ -104,10 +104,12 @@
         <table class="table table-bordered" id="sale_detail">
             <thead>
                 <tr>
-                    <th>ឈ្មោះទំនិញ</th>
-                    <th>តម្លៃជាឯកតា ($)</th>
-                    <th>ចំនួន</th>
-                    <th>សរុប ($)</th>
+                    <th style="width: 200px;">ឈ្មោះទំនិញ</th>
+                    <th style="width: 50px;">តម្លៃជាឯកតា ($)</th>
+                    <th style="width: 50px;">បណ្តោយ (ZN)</th>
+                    <th style="width: 50px;">ចំនួនសន្លឹក (ZN)</th>
+                    <th style="width: 50px;">ចំនួនសរុប</th>
+                    <th style="width: 50px;">សរុប ($)</th>
                 </tr>
                 <tbody>
                     <?php if (isset($sales)): ?>
@@ -136,6 +138,13 @@
 
                                 </td>
                                 <td>
+                                    <input type="number" name="width[]"  min="1" style="text-align: center" class="width form-control_new"value="<?php echo $sale->width; ?>"  >
+                                </td>
+                                <td>
+                                        <input type="number" name="height[]" style="text-align: center"  min="1" class="height form-control_new"  value="<?php echo $sale->height
+                                        ; ?>" >
+                                </td>
+                                <td>
                                     <input type="number" name="qty[]"  min="1" class="qty form-control_new" style="text-align: center" value="<?php echo $sale->qty; ?>" >
                                 </td>
                                 <td>
@@ -159,7 +168,16 @@
                                     <input type="hidden" autocomplete="off" name="price[]"  class="form-control_new price" >
                                     <input type="text" autocomplete="off" class="form-control_new price_show" >
                             </td>
+            
+                            <!-- for zn only -->
                             <td>
+                                    <input type="number" name="width[]"  min="1" class="width form-control_new"  >
+                            </td>
+                            <td>
+                                    <input type="number" name="height[]"  min="1" class="height form-control_new"  >
+                            </td>
+                            <!-- end zn -->
+                             <td>
                                     <input type="number" name="qty[]"  min="1" class="qty form-control_new"  >
                             </td>
                             <td>
@@ -441,15 +459,29 @@
             $(this).parents('.item-row').remove();
             ($(".delete").length < 2) ? $(".delete").hide() : '';
         });
+
+        $('#sale_detail').on('input', '.width', function(event) {
+            event.preventDefault();
+            $(this).closest('tr').find('.qty').val(($(this).val() * $(this).closest('tr').find('.height').val()));
+            $(this).closest('tr').find('.qty').trigger('input');
+        });
+
+        $('#sale_detail').on('input', '.height', function(event) {
+            event.preventDefault();
+            $(this).closest('tr').find('.qty').val(($(this).val() * $(this).closest('tr').find('.width').val()));
+            $(this).closest('tr').find('.qty').trigger('input');
+        });
+
         $('#sale_detail').on('input', '.qty', function(event) {
             event.preventDefault();
            $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.price').val()).toFixed(2));
            $(this).closest('tr').find('.total').val(($(this).val() * $(this).closest('tr').find('.price').val()).toFixed(2) );
            subTotal();
         });
+
          $('#sale_detail').on('input', '.price_show', function(event) {
             event.preventDefault();
-            $(this).closest('tr').find('.price').val($(this).val().split('.'));
+            $(this).closest('tr').find('.price').val($(this).val());
             if ($(this).closest('tr').find('.qty').val()) {
                 $(this).closest('tr').find('.total_show').val( ($(this).val() * $(this).closest('tr').find('.qty').val()).toFixed(2));
                 $(this).closest('tr').find('.total').val(($(this).val() * $(this).closest('tr').find('.qty').val()).toFixed(2));

@@ -47,6 +47,7 @@ class Sale_model extends MY_Model {
 
 		$this->datatables->select('stockes.id')
 			->select('products.code as product_id')
+			->select('products.id as id')
 			->select('products.description as product_description')
 			->select('stockes.price_out')
 			->select('stockes.price_in')

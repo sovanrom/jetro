@@ -6,7 +6,7 @@ class App extends My_Controller {
 	public function __construct()
 	{
 		parent::__construct();
-        $this->load->model('Dashboard_model','dashboard');
+        // $this->load->model('Dashboard_model','dashboard');
         $this->load->library("Aauth");
 	}
 
@@ -14,9 +14,10 @@ class App extends My_Controller {
 	{
 
         $data['scripts'] = array('dashboard','autosearch');
-
-        $data['summary'] = $this->dashboard->summary();
-
+        // $data['summary'] = $this->dashboard->summary();
+        $this->db->where('status', 1);
+        $this->db->select('rate');
+        $data['rate'] = $this->db->get('rates')->row();
         $data['active']   = 'dashboard';
         $data['title']   = 'Dashboard';
         $data['content'] = 'apps/dashboard';

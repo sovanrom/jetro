@@ -59,6 +59,8 @@ class Sale extends MY_Controller {
 				 		'sale_id' => $sale_id,
 				 		'product_id' => $this->input->post('item_id')[$i],
 				 		'price' => $this->input->post('price')[$i],
+				 		'width' => $this->input->post('width')[$i],
+				 		'height' => $this->input->post('height')[$i],
 				 		'qty' => $this->input->post('qty')[$i]
 				 	);
 					array_push($sale_details, $sale_detail);

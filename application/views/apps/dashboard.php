@@ -20,9 +20,9 @@
     
     	<div class="col-md-4">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-9" style="text-align: center;">
                     <div class="tile-stats tile-white">
-                        <div class="num" data-start="0" data-end="0" data-postfix="" data-duration="1500" data-delay="0"><?php echo '1 $ = '.$rate->rate .'  ៛'?></div>
+                        <div class="num"><?php echo '1 $ = '.$rate->rate .'  ៛'?></div>
                         <h5>Rate For Today</h5>
                     </div>
                 </div>

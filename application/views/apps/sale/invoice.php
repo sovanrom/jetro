@@ -89,7 +89,7 @@
 				<tr class="end" >
 					<td width="10px" class="border2"><?php echo $i; ?></td>
 					<!-- <td width="50px"><?php echo $sale_detail->code; ?></td> -->
-					<td width="210px" style="text-align: left;"><?php echo $sale_detail->description; ?></td>
+					<td width="210px" style="text-align: left;"><?php echo $sale_detail->description; echo($sale_detail->width == 0)? '': '( '.$sale_detail->width .'x'.$sale_detail->height.' )'; ?></td>
 					<td width="40px"><?php echo $sale_detail->qty ?></td>
 					<td width="40px"><?php echo number_format($sale_detail->price,2,'.','').'$'; ?></td>
 					<td width="70px"><?php echo number_format($sale_detail->price * $sale_detail->qty,2,'.','').'$'; ?></td>
